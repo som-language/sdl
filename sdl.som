@@ -123,6 +123,7 @@ pub enum Key {
     LeftBracket = 47
     RightBracket = 48
     F1 = 58
+    F2 = 59
     Right = 79
     Left = 80
     Down = 81
