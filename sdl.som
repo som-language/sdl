@@ -176,7 +176,7 @@ pub struct Event {
 /// likes, only what it's pasted.
 pub fn clipboard_text() -> string {
     let text = sdl_get_clipboard_text()
-    return string::from("") if text == null()
+    return "" if text == null()
     let copy = string::from_c(text as cstr)
     sdl_free(text)
     copy
@@ -277,9 +277,7 @@ impl Window {
             let kind = event[0] as i32 as SDLEventType
             return false if kind == SDLEventType::Quit
             // A host with its own input gets Escape too: a dialog closes with it.
-            if kind == SDLEventType::KeyDown && event[6] == Escape as u32 && !.listening {
-                return false
-            }
+            return false if kind == SDLEventType::KeyDown && event[6] == Escape as u32 && !.listening
             if .listening {
                 .keep(&event as *)
             }
@@ -324,7 +322,7 @@ impl Window {
     /// first by the system's input method for a language that needs one, and a touch screen's
     /// keyboard shows. Off while nothing takes text, so that keys stay keys.
     pub fn text_input(&mut self, on: bool) {
-        return if on == self.typing
+        return if on == .typing
         .typing = on
         if on {
             sdl_start_text_input(.window)
@@ -348,7 +346,7 @@ impl Window {
     /// Shows the mouse pointer as `shape` over the window, until it's set again.
     pub fn cursor(&mut self, shape: Cursor) {
         let at = shape as usize
-        return if at >= CURSORS || at as i32 == self.cursor_now
+        return if at >= CURSORS || at as i32 == .cursor_now
         @if WEB {
             sdl_set_cursor_shape(at as i32)
             self.cursor_now = at as i32
@@ -437,9 +435,7 @@ impl Window {
         let mut count: i32 = 0
         let keys = sdl_get_keyboard_state(&mut count) as *bool
         let mut held = [false; KEYS]
-        for at in 0..KEYS {
-            if at as i32 < count { held[at] = *keys.at(at) }
-        }
+        for at in 0..KEYS if at as i32 < count { held[at] = *keys.at(at) }
         held
     }
 
