@@ -1,0 +1,2704 @@
+version 0.1.1
+source .build/imports/SDL3.som 9c1c7097916bb367
+source sdl.som a466a629270d16a1
+const KEYS: usize = 512
+enum Key { A = 4, B = 5, C = 6, D = 7, E = 8, F = 9, G = 10, H = 11, I = 12, J = 13, K = 14, L = 15, M = 16, N = 17, O = 18, P = 19, Q = 20, R = 21, S = 22, T = 23, U = 24, V = 25, W = 26, X = 27, Y = 28, Z = 29, One = 30, Two = 31, Three = 32, Four = 33, Five = 34, Six = 35, Seven = 36, Eight = 37, Nine = 38, Zero = 39, Return = 40, Escape = 41, Backspace = 42, Tab = 43, Space = 44, LeftBracket = 47, RightBracket = 48, F1 = 58, Right = 79, Left = 80, Down = 81, Up = 82, LeftControl = 224, LeftShift = 225, LeftAlt = 226, RightControl = 228, RightShift = 229 }
+impl Copy for Key
+enum Cursor { Arrow, Hand, Text, ResizeAcross, ResizeDown, Move, NotAllowed }
+impl Eq for Cursor
+impl Copy for Cursor
+enum EventKind { MouseMove, MouseButton, Wheel, Key, Text, MouseLeave, FocusGained, FocusLost }
+impl Eq for EventKind
+impl Copy for EventKind
+struct Event { kind: EventKind, x: f32, y: f32, code: u32, down: bool, repeat: bool, mods: u32, text: string }
+fn clipboard_text() -> string
+fn set_clipboard_text(text: string)
+struct Window { events: List<Event>, .. }
+impl Window {
+    fn open(title: cstr, width: u32, height: u32) -> Window
+    fn open_behind(title: cstr, width: u32, height: u32) -> Window
+    fn frame(&mut self) -> bool
+    fn listen(&mut self)
+    fn text_input(&mut self, on: bool)
+    fn text_input_on(&self) -> bool
+    fn text_area(&mut self, x: f32, y: f32, width: f32, height: f32)
+    fn cursor(&mut self, shape: Cursor)
+    fn pressed(&self, key: Key) -> bool
+    fn held(&self, key: Key) -> bool
+    fn pressed_keys(&self) -> [bool; 512]
+    fn held_keys(&self) -> [bool; 512]
+    fn mouse_moved(&self) -> Vector<2, f32>
+    fn mouse_wheel(&self) -> f32
+    fn grab_mouse(&mut self)
+    fn release_mouse(&mut self)
+    fn mouse(&self) -> Vector<2, f32>
+    fn left_held(&self) -> bool
+    fn right_held(&self) -> bool
+    fn scale(&self) -> f32
+    fn time(&self) -> f32
+    fn frame_time(&self) -> f32
+    fn fps(&self) -> i32
+}
+impl gpu::Window for Window
+impl Drop for Window
+mod extern::SDL3
+struct SDLAlignmentTest { a: u8, b: * }
+struct SDLAssertData { always_ignore: bool, trigger_count: u32, condition: cstr, filename: cstr, linenum: i32, function: cstr, next: * }
+struct SDLAsyncIOOutcome { asyncio: SDLAsyncIO, type_: SDLAsyncIOTaskType, result: SDLAsyncIOResult, buffer: *, offset: u64, bytes_requested: u64, bytes_transferred: u64, userdata: * }
+struct SDLAtomicInt { value: i32 }
+struct SDLAtomicU32 { value: u32 }
+struct SDLAudioDeviceEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32, recording: bool, padding1: u8, padding2: u8, padding3: u8 }
+struct SDLAudioSpec { format: SDLAudioFormat, channels: i32, freq: i32 }
+struct SDLCameraDeviceEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32 }
+struct SDLCameraSpec { format: SDLPixelFormat, colorspace: SDLColorspace, width: i32, height: i32, framerate_numerator: i32, framerate_denominator: i32 }
+struct SDLClipboardEvent { type_: SDLEventType, reserved: u32, timestamp: u64, owner: bool, num_mime_types: i32, mime_types: * }
+struct SDLColor { r: u8, g: u8, b: u8, a: u8 }
+struct SDLCommonEvent { type_: u32, reserved: u32, timestamp: u64 }
+struct SDLCursorFrameInfo { surface: *, duration: u32 }
+struct SDLDateTime { year: i32, month: i32, day: i32, hour: i32, minute: i32, second: i32, nanosecond: i32, day_of_week: i32, utc_offset: i32 }
+struct SDLDialogFileFilter { name: cstr, pattern: cstr }
+struct SDLDisplayEvent { type_: SDLEventType, reserved: u32, timestamp: u64, display_id: u32, data1: i32, data2: i32 }
+struct SDLDisplayMode { display_id: u32, format: SDLPixelFormat, w: i32, h: i32, pixel_density: f32, refresh_rate: f32, refresh_rate_numerator: i32, refresh_rate_denominator: i32, internal: SDLDisplayModeData }
+struct SDLDropEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, x: f32, y: f32, source: cstr, data: cstr }
+struct SDLFColor { r: f32, g: f32, b: f32, a: f32 }
+struct SDLFPoint { x: f32, y: f32 }
+struct SDLFRect { x: f32, y: f32, w: f32, h: f32 }
+struct SDLFinger { id: u64, x: f32, y: f32, pressure: f32 }
+struct SDLGPUBlitInfo { source: SDLGPUBlitRegion, destination: SDLGPUBlitRegion, load_op: SDLGPULoadOp, clear_color: SDLFColor, flip_mode: SDLFlipMode, filter: SDLGPUFilter, cycle: bool, padding1: u8, padding2: u8, padding3: u8 }
+struct SDLGPUBlitRegion { texture: SDLGPUTexture, mip_level: u32, layer_or_depth_plane: u32, x: u32, y: u32, w: u32, h: u32 }
+struct SDLGPUBufferBinding { buffer: SDLGPUBuffer, offset: u32 }
+struct SDLGPUBufferCreateInfo { usage: u32, size: u32, props: u32 }
+struct SDLGPUBufferLocation { buffer: SDLGPUBuffer, offset: u32 }
+struct SDLGPUBufferRegion { buffer: SDLGPUBuffer, offset: u32, size: u32 }
+struct SDLGPUColorTargetBlendState { src_color_blendfactor: SDLGPUBlendFactor, dst_color_blendfactor: SDLGPUBlendFactor, color_blend_op: SDLGPUBlendOp, src_alpha_blendfactor: SDLGPUBlendFactor, dst_alpha_blendfactor: SDLGPUBlendFactor, alpha_blend_op: SDLGPUBlendOp, color_write_mask: u8, enable_blend: bool, enable_color_write_mask: bool, padding1: u8, padding2: u8 }
+struct SDLGPUColorTargetDescription { format: SDLGPUTextureFormat, blend_state: SDLGPUColorTargetBlendState }
+struct SDLGPUColorTargetInfo { texture: SDLGPUTexture, mip_level: u32, layer_or_depth_plane: u32, clear_color: SDLFColor, load_op: SDLGPULoadOp, store_op: SDLGPUStoreOp, resolve_texture: SDLGPUTexture, resolve_mip_level: u32, resolve_layer: u32, cycle: bool, cycle_resolve_texture: bool, padding1: u8, padding2: u8 }
+struct SDLGPUComputePipelineCreateInfo { code_size: usize, code: *, entrypoint: cstr, format: u32, num_samplers: u32, num_readonly_storage_textures: u32, num_readonly_storage_buffers: u32, num_readwrite_storage_textures: u32, num_readwrite_storage_buffers: u32, num_uniform_buffers: u32, threadcount_x: u32, threadcount_y: u32, threadcount_z: u32, props: u32 }
+struct SDLGPUDepthStencilState { compare_op: SDLGPUCompareOp, back_stencil_state: SDLGPUStencilOpState, front_stencil_state: SDLGPUStencilOpState, compare_mask: u8, write_mask: u8, enable_depth_test: bool, enable_depth_write: bool, enable_stencil_test: bool, padding1: u8, padding2: u8, padding3: u8 }
+struct SDLGPUDepthStencilTargetInfo { texture: SDLGPUTexture, clear_depth: f32, load_op: SDLGPULoadOp, store_op: SDLGPUStoreOp, stencil_load_op: SDLGPULoadOp, stencil_store_op: SDLGPUStoreOp, cycle: bool, clear_stencil: u8, mip_level: u8, layer: u8 }
+struct SDLGPUGraphicsPipelineCreateInfo { vertex_shader: SDLGPUShader, fragment_shader: SDLGPUShader, vertex_input_state: SDLGPUVertexInputState, primitive_type: SDLGPUPrimitiveType, rasterizer_state: SDLGPURasterizerState, multisample_state: SDLGPUMultisampleState, depth_stencil_state: SDLGPUDepthStencilState, target_info: SDLGPUGraphicsPipelineTargetInfo, props: u32 }
+struct SDLGPUGraphicsPipelineTargetInfo { color_target_descriptions: *, num_color_targets: u32, depth_stencil_format: SDLGPUTextureFormat, has_depth_stencil_target: bool, padding1: u8, padding2: u8, padding3: u8 }
+struct SDLGPUIndexedIndirectDrawCommand { num_indices: u32, num_instances: u32, first_index: u32, vertex_offset: i32, first_instance: u32 }
+struct SDLGPUIndirectDispatchCommand { groupcount_x: u32, groupcount_y: u32, groupcount_z: u32 }
+struct SDLGPUIndirectDrawCommand { num_vertices: u32, num_instances: u32, first_vertex: u32, first_instance: u32 }
+struct SDLGPUMultisampleState { sample_count: SDLGPUSampleCount, sample_mask: u32, enable_mask: bool, enable_alpha_to_coverage: bool, padding2: u8, padding3: u8 }
+struct SDLGPURasterizerState { fill_mode: SDLGPUFillMode, cull_mode: SDLGPUCullMode, front_face: SDLGPUFrontFace, depth_bias_constant_factor: f32, depth_bias_clamp: f32, depth_bias_slope_factor: f32, enable_depth_bias: bool, enable_depth_clip: bool, padding1: u8, padding2: u8 }
+struct SDLGPURenderStateCreateInfo { fragment_shader: SDLGPUShader, num_sampler_bindings: i32, sampler_bindings: *, num_storage_textures: i32, storage_textures: *, num_storage_buffers: i32, storage_buffers: *, props: u32 }
+struct SDLGPUSamplerCreateInfo { min_filter: SDLGPUFilter, mag_filter: SDLGPUFilter, mipmap_mode: SDLGPUSamplerMipmapMode, address_mode_u: SDLGPUSamplerAddressMode, address_mode_v: SDLGPUSamplerAddressMode, address_mode_w: SDLGPUSamplerAddressMode, mip_lod_bias: f32, max_anisotropy: f32, compare_op: SDLGPUCompareOp, min_lod: f32, max_lod: f32, enable_anisotropy: bool, enable_compare: bool, padding1: u8, padding2: u8, props: u32 }
+struct SDLGPUShaderCreateInfo { code_size: usize, code: *, entrypoint: cstr, format: u32, stage: SDLGPUShaderStage, num_samplers: u32, num_storage_textures: u32, num_storage_buffers: u32, num_uniform_buffers: u32, props: u32 }
+struct SDLGPUStencilOpState { fail_op: SDLGPUStencilOp, pass_op: SDLGPUStencilOp, depth_fail_op: SDLGPUStencilOp, compare_op: SDLGPUCompareOp }
+struct SDLGPUStorageBufferReadWriteBinding { buffer: SDLGPUBuffer, cycle: bool, padding1: u8, padding2: u8, padding3: u8 }
+struct SDLGPUStorageTextureReadWriteBinding { texture: SDLGPUTexture, mip_level: u32, layer: u32, cycle: bool, padding1: u8, padding2: u8, padding3: u8 }
+struct SDLGPUTextureCreateInfo { type_: SDLGPUTextureType, format: SDLGPUTextureFormat, usage: u32, width: u32, height: u32, layer_count_or_depth: u32, num_levels: u32, sample_count: SDLGPUSampleCount, props: u32 }
+struct SDLGPUTextureLocation { texture: SDLGPUTexture, mip_level: u32, layer: u32, x: u32, y: u32, z: u32 }
+struct SDLGPUTextureRegion { texture: SDLGPUTexture, mip_level: u32, layer: u32, x: u32, y: u32, z: u32, w: u32, h: u32, d: u32 }
+struct SDLGPUTextureSamplerBinding { texture: SDLGPUTexture, sampler: SDLGPUSampler }
+struct SDLGPUTextureTransferInfo { transfer_buffer: SDLGPUTransferBuffer, offset: u32, pixels_per_row: u32, rows_per_layer: u32 }
+struct SDLGPUTransferBufferCreateInfo { usage: SDLGPUTransferBufferUsage, size: u32, props: u32 }
+struct SDLGPUTransferBufferLocation { transfer_buffer: SDLGPUTransferBuffer, offset: u32 }
+struct SDLGPUVertexAttribute { location: u32, buffer_slot: u32, format: SDLGPUVertexElementFormat, offset: u32 }
+struct SDLGPUVertexBufferDescription { slot: u32, pitch: u32, input_rate: SDLGPUVertexInputRate, instance_step_rate: u32 }
+struct SDLGPUVertexInputState { vertex_buffer_descriptions: *, num_vertex_buffers: u32, vertex_attributes: *, num_vertex_attributes: u32 }
+struct SDLGPUViewport { x: f32, y: f32, w: f32, h: f32, min_depth: f32, max_depth: f32 }
+struct SDLGPUVulkanOptions { vulkan_api_version: u32, feature_list: *, vulkan_10_physical_device_features: *, device_extension_count: u32, device_extension_names: *, instance_extension_count: u32, instance_extension_names: * }
+struct SDLGamepadAxisEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32, axis: u8, padding1: u8, padding2: u8, padding3: u8, value: i16, padding4: u16 }
+struct SDLGamepadBinding { input_type: SDLGamepadBindingType, input: *, output_type: SDLGamepadBindingType, output: * }
+struct SDLGamepadButtonEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32, button: u8, down: bool, padding1: u8, padding2: u8 }
+struct SDLGamepadDeviceEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32 }
+struct SDLGamepadTouchpadEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32, touchpad: i32, finger: i32, x: f32, y: f32, pressure: f32 }
+struct SDLHapticLeftRight { type_: u16, length: u32, large_magnitude: u16, small_magnitude: u16 }
+struct SDLHidDeviceInfo { path: *, vendor_id: u16, product_id: u16, serial_number: *, release_number: u16, manufacturer_string: *, product_string: *, usage_page: u16, usage: u16, interface_number: i32, interface_class: i32, interface_subclass: i32, interface_protocol: i32, bus_type: SDLHidBusType, next: * }
+struct SDLIOStreamInterface { version: u32, size: fn(*) -> i64, seek: fn(*, i64, SDLIOWhence) -> i64, read: fn(*, *, usize, *) -> usize, write: fn(*, *, usize, *) -> usize, flush: fn(*, *) -> bool, close: fn(*) -> bool }
+struct SDLInitState { status: SDLAtomicInt, thread: u64, reserved: * }
+struct SDLJoyAxisEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32, axis: u8, padding1: u8, padding2: u8, padding3: u8, value: i16, padding4: u16 }
+struct SDLJoyBallEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32, ball: u8, padding1: u8, padding2: u8, padding3: u8, xrel: i16, yrel: i16 }
+struct SDLJoyBatteryEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32, state: SDLPowerState, percent: i32 }
+struct SDLJoyButtonEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32, button: u8, down: bool, padding1: u8, padding2: u8 }
+struct SDLJoyDeviceEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32 }
+struct SDLJoyHatEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32, hat: u8, value: u8, padding1: u8, padding2: u8 }
+struct SDLKeyboardDeviceEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32 }
+struct SDLKeyboardEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, which: u32, scancode: SDLScancode, key: u32, mod_: u16, raw: u16, down: bool, repeat: bool }
+struct SDLLocale { language: cstr, country: cstr }
+struct SDLMessageBoxButtonData { flags: u32, button_id: i32, text: cstr }
+struct SDLMessageBoxColor { r: u8, g: u8, b: u8 }
+struct SDLMessageBoxData { flags: u32, window: SDLWindow, title: cstr, message: cstr, numbuttons: i32, buttons: *, color_scheme: * }
+struct SDLMouseButtonEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, which: u32, button: u8, down: bool, clicks: u8, padding: u8, x: f32, y: f32 }
+struct SDLMouseDeviceEvent { type_: SDLEventType, reserved: u32, timestamp: u64, which: u32 }
+struct SDLMouseMotionEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, which: u32, state: u32, x: f32, y: f32, xrel: f32, yrel: f32 }
+struct SDLMouseWheelEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, which: u32, x: f32, y: f32, direction: SDLMouseWheelDirection, mouse_x: f32, mouse_y: f32, integer_x: i32, integer_y: i32 }
+struct SDLPalette { ncolors: i32, colors: *, version: u32, refcount: i32 }
+struct SDLPathInfo { type_: SDLPathType, size: u64, create_time: i64, modify_time: i64, access_time: i64 }
+struct SDLPenAxisEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, which: u32, pen_state: u32, x: f32, y: f32, axis: SDLPenAxis, value: f32, device_type: SDLPenDeviceType }
+struct SDLPenButtonEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, which: u32, pen_state: u32, x: f32, y: f32, button: u8, down: bool, device_type: SDLPenDeviceType }
+struct SDLPenMotionEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, which: u32, pen_state: u32, x: f32, y: f32, device_type: SDLPenDeviceType }
+struct SDLPenProximityEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, which: u32, pen_state: u32, device_type: SDLPenDeviceType }
+struct SDLPenTouchEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, which: u32, pen_state: u32, x: f32, y: f32, eraser: bool, down: bool, device_type: SDLPenDeviceType }
+struct SDLPinchFingerEvent { type_: SDLEventType, reserved: u32, timestamp: u64, scale: f32, window_id: u32 }
+struct SDLPoint { x: i32, y: i32 }
+struct SDLQuitEvent { type_: SDLEventType, reserved: u32, timestamp: u64 }
+struct SDLRect { x: i32, y: i32, w: i32, h: i32 }
+struct SDLRenderEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32 }
+struct SDLStorageInterface { version: u32, close: fn(*) -> bool, ready: fn(*) -> bool, enumerate: fn(*, cstr, fn(*, cstr, cstr) -> SDLEnumerationResult, *) -> bool, info: fn(*, cstr, *) -> bool, read_file: fn(*, cstr, *, u64) -> bool, write_file: fn(*, cstr, *, u64) -> bool, mkdir: fn(*, cstr) -> bool, remove: fn(*, cstr) -> bool, rename: fn(*, cstr, cstr) -> bool, copy: fn(*, cstr, cstr) -> bool, space_remaining: fn(*) -> u64 }
+struct SDLSurface { flags: u32, format: SDLPixelFormat, w: i32, h: i32, pitch: i32, pixels: *, refcount: i32, reserved: * }
+struct SDLTextEditingCandidatesEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, candidates: *, num_candidates: i32, selected_candidate: i32, horizontal: bool, padding1: u8, padding2: u8, padding3: u8 }
+struct SDLTextEditingEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, text: cstr, start: i32, length: i32 }
+struct SDLTextInputEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, text: cstr }
+struct SDLTexture { format: SDLPixelFormat, w: i32, h: i32, refcount: i32 }
+struct SDLTouchFingerEvent { type_: SDLEventType, reserved: u32, timestamp: u64, touch_id: u64, finger_id: u64, x: f32, y: f32, dx: f32, dy: f32, pressure: f32, window_id: u32 }
+struct SDLUserEvent { type_: u32, reserved: u32, timestamp: u64, window_id: u32, code: i32, data1: *, data2: * }
+struct SDLVertex { position: SDLFPoint, color: SDLFColor, tex_coord: SDLFPoint }
+struct SDLVirtualJoystickSensorDesc { type_: SDLSensorType, rate: f32 }
+struct SDLWindowEvent { type_: SDLEventType, reserved: u32, timestamp: u64, window_id: u32, data1: i32, data2: i32 }
+const SDL_PLATFORM_LINUX: i32 = 1
+const SDL_PLATFORM_UNIX: i32 = 1
+const SDL_SIZE_MAX: u64 = 18446744073709551615
+const SDL_FLT_EPSILON: f32 = 0.00000011920929
+const SDL_PRIs32: cstr = "d"
+const SDL_PRIu32: cstr = "u"
+const SDL_PRIx32: cstr = "x"
+const SDL_PRIX32: cstr = "X"
+const SDL_PRILL_PREFIX: cstr = "ll"
+const SDL_INVALID_UNICODE_CODEPOINT: i32 = 65533
+const SDL_PI_D: f64 = 3.141592653589793
+const SDL_PI_F: f32 = 3.1415927
+const SDL_ASSERT_LEVEL: i32 = 2
+const SDL_NULL_WHILE_LOOP_CONDITION: i32 = 0
+const SDL_LIL_ENDIAN: i32 = 1234
+const SDL_BIG_ENDIAN: i32 = 4321
+const SDL_BYTEORDER: i32 = 1234
+const SDL_FLOATWORDORDER: i32 = 1234
+const SDL_PROP_NAME_STRING: cstr = "SDL.name"
+const SDL_PROP_THREAD_CREATE_ENTRY_FUNCTION_POINTER: cstr = "SDL.thread.create.entry_function"
+const SDL_PROP_THREAD_CREATE_NAME_STRING: cstr = "SDL.thread.create.name"
+const SDL_PROP_THREAD_CREATE_USERDATA_POINTER: cstr = "SDL.thread.create.userdata"
+const SDL_PROP_THREAD_CREATE_STACKSIZE_NUMBER: cstr = "SDL.thread.create.stacksize"
+const SDL_PROP_IOSTREAM_WINDOWS_HANDLE_POINTER: cstr = "SDL.iostream.windows.handle"
+const SDL_PROP_IOSTREAM_STDIO_FILE_POINTER: cstr = "SDL.iostream.stdio.file"
+const SDL_PROP_IOSTREAM_FILE_DESCRIPTOR_NUMBER: cstr = "SDL.iostream.file_descriptor"
+const SDL_PROP_IOSTREAM_ANDROID_AASSET_POINTER: cstr = "SDL.iostream.android.aasset"
+const SDL_PROP_IOSTREAM_MEMORY_POINTER: cstr = "SDL.iostream.memory.base"
+const SDL_PROP_IOSTREAM_MEMORY_SIZE_NUMBER: cstr = "SDL.iostream.memory.size"
+const SDL_PROP_IOSTREAM_MEMORY_FREE_FUNC_POINTER: cstr = "SDL.iostream.memory.free"
+const SDL_PROP_IOSTREAM_DYNAMIC_MEMORY_POINTER: cstr = "SDL.iostream.dynamic.memory"
+const SDL_PROP_IOSTREAM_DYNAMIC_CHUNKSIZE_NUMBER: cstr = "SDL.iostream.dynamic.chunksize"
+const SDL_AUDIO_MASK_BITSIZE: u32 = 255
+const SDL_AUDIO_MASK_FLOAT: u32 = 256
+const SDL_AUDIO_MASK_BIG_ENDIAN: u32 = 4096
+const SDL_AUDIO_MASK_SIGNED: u32 = 32768
+const SDL_PROP_AUDIOSTREAM_AUTO_CLEANUP_BOOLEAN: cstr = "SDL.audiostream.auto_cleanup"
+const SDL_BLENDMODE_NONE: u32 = 0
+const SDL_BLENDMODE_BLEND: u32 = 1
+const SDL_BLENDMODE_BLEND_PREMULTIPLIED: u32 = 16
+const SDL_BLENDMODE_ADD: u32 = 2
+const SDL_BLENDMODE_ADD_PREMULTIPLIED: u32 = 32
+const SDL_BLENDMODE_MOD: u32 = 4
+const SDL_BLENDMODE_MUL: u32 = 8
+const SDL_BLENDMODE_INVALID: u32 = 2147483647
+const SDL_ALPHA_OPAQUE: i32 = 255
+const SDL_ALPHA_OPAQUE_FLOAT: f32 = 1.0
+const SDL_ALPHA_TRANSPARENT: i32 = 0
+const SDL_ALPHA_TRANSPARENT_FLOAT: f32 = 0.0
+const SDL_SURFACE_PREALLOCATED: u32 = 1
+const SDL_SURFACE_LOCK_NEEDED: u32 = 2
+const SDL_SURFACE_LOCKED: u32 = 4
+const SDL_SURFACE_SIMD_ALIGNED: u32 = 8
+const SDL_PROP_SURFACE_SDR_WHITE_POINT_FLOAT: cstr = "SDL.surface.SDR_white_point"
+const SDL_PROP_SURFACE_HDR_HEADROOM_FLOAT: cstr = "SDL.surface.HDR_headroom"
+const SDL_PROP_SURFACE_TONEMAP_OPERATOR_STRING: cstr = "SDL.surface.tonemap"
+const SDL_PROP_SURFACE_HOTSPOT_X_NUMBER: cstr = "SDL.surface.hotspot.x"
+const SDL_PROP_SURFACE_HOTSPOT_Y_NUMBER: cstr = "SDL.surface.hotspot.y"
+const SDL_PROP_SURFACE_ROTATION_FLOAT: cstr = "SDL.surface.rotation"
+const SDL_CACHELINE_SIZE: i32 = 128
+const SDL_PROP_GLOBAL_VIDEO_WAYLAND_WL_DISPLAY_POINTER: cstr = "SDL.video.wayland.wl_display"
+const SDL_WINDOWPOS_UNDEFINED_MASK: u32 = 536805376
+const SDL_WINDOWPOS_CENTERED_MASK: u32 = 805240832
+const SDL_GL_CONTEXT_PROFILE_CORE: i32 = 1
+const SDL_GL_CONTEXT_PROFILE_COMPATIBILITY: i32 = 2
+const SDL_GL_CONTEXT_PROFILE_ES: i32 = 4
+const SDL_GL_CONTEXT_DEBUG_FLAG: i32 = 1
+const SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG: i32 = 2
+const SDL_GL_CONTEXT_ROBUST_ACCESS_FLAG: i32 = 4
+const SDL_GL_CONTEXT_RESET_ISOLATION_FLAG: i32 = 8
+const SDL_GL_CONTEXT_RELEASE_BEHAVIOR_NONE: i32 = 0
+const SDL_GL_CONTEXT_RELEASE_BEHAVIOR_FLUSH: i32 = 1
+const SDL_GL_CONTEXT_RESET_NO_NOTIFICATION: i32 = 0
+const SDL_GL_CONTEXT_RESET_LOSE_CONTEXT: i32 = 1
+const SDL_PROP_DISPLAY_HDR_ENABLED_BOOLEAN: cstr = "SDL.display.HDR_enabled"
+const SDL_PROP_DISPLAY_KMSDRM_PANEL_ORIENTATION_NUMBER: cstr = "SDL.display.KMSDRM.panel_orientation"
+const SDL_PROP_DISPLAY_WAYLAND_WL_OUTPUT_POINTER: cstr = "SDL.display.wayland.wl_output"
+const SDL_PROP_DISPLAY_WINDOWS_HMONITOR_POINTER: cstr = "SDL.display.windows.hmonitor"
+const SDL_PROP_WINDOW_CREATE_ALWAYS_ON_TOP_BOOLEAN: cstr = "SDL.window.create.always_on_top"
+const SDL_PROP_WINDOW_CREATE_BORDERLESS_BOOLEAN: cstr = "SDL.window.create.borderless"
+const SDL_PROP_WINDOW_CREATE_CONSTRAIN_POPUP_BOOLEAN: cstr = "SDL.window.create.constrain_popup"
+const SDL_PROP_WINDOW_CREATE_FOCUSABLE_BOOLEAN: cstr = "SDL.window.create.focusable"
+const SDL_PROP_WINDOW_CREATE_EXTERNAL_GRAPHICS_CONTEXT_BOOLEAN: cstr = "SDL.window.create.external_graphics_context"
+const SDL_PROP_WINDOW_CREATE_FLAGS_NUMBER: cstr = "SDL.window.create.flags"
+const SDL_PROP_WINDOW_CREATE_FULLSCREEN_BOOLEAN: cstr = "SDL.window.create.fullscreen"
+const SDL_PROP_WINDOW_CREATE_HEIGHT_NUMBER: cstr = "SDL.window.create.height"
+const SDL_PROP_WINDOW_CREATE_HIDDEN_BOOLEAN: cstr = "SDL.window.create.hidden"
+const SDL_PROP_WINDOW_CREATE_HIGH_PIXEL_DENSITY_BOOLEAN: cstr = "SDL.window.create.high_pixel_density"
+const SDL_PROP_WINDOW_CREATE_MAXIMIZED_BOOLEAN: cstr = "SDL.window.create.maximized"
+const SDL_PROP_WINDOW_CREATE_MENU_BOOLEAN: cstr = "SDL.window.create.menu"
+const SDL_PROP_WINDOW_CREATE_METAL_BOOLEAN: cstr = "SDL.window.create.metal"
+const SDL_PROP_WINDOW_CREATE_MINIMIZED_BOOLEAN: cstr = "SDL.window.create.minimized"
+const SDL_PROP_WINDOW_CREATE_MODAL_BOOLEAN: cstr = "SDL.window.create.modal"
+const SDL_PROP_WINDOW_CREATE_MOUSE_GRABBED_BOOLEAN: cstr = "SDL.window.create.mouse_grabbed"
+const SDL_PROP_WINDOW_CREATE_OPENGL_BOOLEAN: cstr = "SDL.window.create.opengl"
+const SDL_PROP_WINDOW_CREATE_PARENT_POINTER: cstr = "SDL.window.create.parent"
+const SDL_PROP_WINDOW_CREATE_RESIZABLE_BOOLEAN: cstr = "SDL.window.create.resizable"
+const SDL_PROP_WINDOW_CREATE_TITLE_STRING: cstr = "SDL.window.create.title"
+const SDL_PROP_WINDOW_CREATE_TRANSPARENT_BOOLEAN: cstr = "SDL.window.create.transparent"
+const SDL_PROP_WINDOW_CREATE_TOOLTIP_BOOLEAN: cstr = "SDL.window.create.tooltip"
+const SDL_PROP_WINDOW_CREATE_UTILITY_BOOLEAN: cstr = "SDL.window.create.utility"
+const SDL_PROP_WINDOW_CREATE_VULKAN_BOOLEAN: cstr = "SDL.window.create.vulkan"
+const SDL_PROP_WINDOW_CREATE_WIDTH_NUMBER: cstr = "SDL.window.create.width"
+const SDL_PROP_WINDOW_CREATE_X_NUMBER: cstr = "SDL.window.create.x"
+const SDL_PROP_WINDOW_CREATE_Y_NUMBER: cstr = "SDL.window.create.y"
+const SDL_PROP_WINDOW_CREATE_COCOA_WINDOW_POINTER: cstr = "SDL.window.create.cocoa.window"
+const SDL_PROP_WINDOW_CREATE_COCOA_VIEW_POINTER: cstr = "SDL.window.create.cocoa.view"
+const SDL_PROP_WINDOW_CREATE_WINDOWSCENE_POINTER: cstr = "SDL.window.create.uikit.windowscene"
+const SDL_PROP_WINDOW_CREATE_WAYLAND_SURFACE_ROLE_CUSTOM_BOOLEAN: cstr = "SDL.window.create.wayland.surface_role_custom"
+const SDL_PROP_WINDOW_CREATE_WAYLAND_CREATE_EGL_WINDOW_BOOLEAN: cstr = "SDL.window.create.wayland.create_egl_window"
+const SDL_PROP_WINDOW_CREATE_WAYLAND_WL_SURFACE_POINTER: cstr = "SDL.window.create.wayland.wl_surface"
+const SDL_PROP_WINDOW_CREATE_WIN32_HWND_POINTER: cstr = "SDL.window.create.win32.hwnd"
+const SDL_PROP_WINDOW_CREATE_WIN32_PIXEL_FORMAT_HWND_POINTER: cstr = "SDL.window.create.win32.pixel_format_hwnd"
+const SDL_PROP_WINDOW_CREATE_X11_WINDOW_NUMBER: cstr = "SDL.window.create.x11.window"
+const SDL_PROP_WINDOW_CREATE_EMSCRIPTEN_CANVAS_ID_STRING: cstr = "SDL.window.create.emscripten.canvas_id"
+const SDL_PROP_WINDOW_CREATE_EMSCRIPTEN_KEYBOARD_ELEMENT_STRING: cstr = "SDL.window.create.emscripten.keyboard_element"
+const SDL_PROP_WINDOW_SHAPE_POINTER: cstr = "SDL.window.shape"
+const SDL_PROP_WINDOW_HDR_ENABLED_BOOLEAN: cstr = "SDL.window.HDR_enabled"
+const SDL_PROP_WINDOW_SDR_WHITE_LEVEL_FLOAT: cstr = "SDL.window.SDR_white_level"
+const SDL_PROP_WINDOW_HDR_HEADROOM_FLOAT: cstr = "SDL.window.HDR_headroom"
+const SDL_PROP_WINDOW_ANDROID_WINDOW_POINTER: cstr = "SDL.window.android.window"
+const SDL_PROP_WINDOW_ANDROID_SURFACE_POINTER: cstr = "SDL.window.android.surface"
+const SDL_PROP_WINDOW_UIKIT_WINDOW_POINTER: cstr = "SDL.window.uikit.window"
+const SDL_PROP_WINDOW_UIKIT_METAL_VIEW_TAG_NUMBER: cstr = "SDL.window.uikit.metal_view_tag"
+const SDL_PROP_WINDOW_UIKIT_OPENGL_FRAMEBUFFER_NUMBER: cstr = "SDL.window.uikit.opengl.framebuffer"
+const SDL_PROP_WINDOW_UIKIT_OPENGL_RENDERBUFFER_NUMBER: cstr = "SDL.window.uikit.opengl.renderbuffer"
+const SDL_PROP_WINDOW_UIKIT_OPENGL_RESOLVE_FRAMEBUFFER_NUMBER: cstr = "SDL.window.uikit.opengl.resolve_framebuffer"
+const SDL_PROP_WINDOW_KMSDRM_DEVICE_INDEX_NUMBER: cstr = "SDL.window.kmsdrm.dev_index"
+const SDL_PROP_WINDOW_KMSDRM_DRM_FD_NUMBER: cstr = "SDL.window.kmsdrm.drm_fd"
+const SDL_PROP_WINDOW_KMSDRM_GBM_DEVICE_POINTER: cstr = "SDL.window.kmsdrm.gbm_dev"
+const SDL_PROP_WINDOW_COCOA_WINDOW_POINTER: cstr = "SDL.window.cocoa.window"
+const SDL_PROP_WINDOW_COCOA_METAL_VIEW_TAG_NUMBER: cstr = "SDL.window.cocoa.metal_view_tag"
+const SDL_PROP_WINDOW_OPENVR_OVERLAY_ID_NUMBER: cstr = "SDL.window.openvr.overlay_id"
+const SDL_PROP_WINDOW_VIVANTE_DISPLAY_POINTER: cstr = "SDL.window.vivante.display"
+const SDL_PROP_WINDOW_VIVANTE_WINDOW_POINTER: cstr = "SDL.window.vivante.window"
+const SDL_PROP_WINDOW_VIVANTE_SURFACE_POINTER: cstr = "SDL.window.vivante.surface"
+const SDL_PROP_WINDOW_WIN32_HWND_POINTER: cstr = "SDL.window.win32.hwnd"
+const SDL_PROP_WINDOW_WIN32_HDC_POINTER: cstr = "SDL.window.win32.hdc"
+const SDL_PROP_WINDOW_WIN32_INSTANCE_POINTER: cstr = "SDL.window.win32.instance"
+const SDL_PROP_WINDOW_WAYLAND_DISPLAY_POINTER: cstr = "SDL.window.wayland.display"
+const SDL_PROP_WINDOW_WAYLAND_SURFACE_POINTER: cstr = "SDL.window.wayland.surface"
+const SDL_PROP_WINDOW_WAYLAND_VIEWPORT_POINTER: cstr = "SDL.window.wayland.viewport"
+const SDL_PROP_WINDOW_WAYLAND_EGL_WINDOW_POINTER: cstr = "SDL.window.wayland.egl_window"
+const SDL_PROP_WINDOW_WAYLAND_XDG_SURFACE_POINTER: cstr = "SDL.window.wayland.xdg_surface"
+const SDL_PROP_WINDOW_WAYLAND_XDG_TOPLEVEL_POINTER: cstr = "SDL.window.wayland.xdg_toplevel"
+const SDL_PROP_WINDOW_WAYLAND_XDG_TOPLEVEL_EXPORT_HANDLE_STRING: cstr = "SDL.window.wayland.xdg_toplevel_export_handle"
+const SDL_PROP_WINDOW_WAYLAND_XDG_POPUP_POINTER: cstr = "SDL.window.wayland.xdg_popup"
+const SDL_PROP_WINDOW_WAYLAND_XDG_POSITIONER_POINTER: cstr = "SDL.window.wayland.xdg_positioner"
+const SDL_PROP_WINDOW_X11_DISPLAY_POINTER: cstr = "SDL.window.x11.display"
+const SDL_PROP_WINDOW_X11_SCREEN_NUMBER: cstr = "SDL.window.x11.screen"
+const SDL_PROP_WINDOW_X11_WINDOW_NUMBER: cstr = "SDL.window.x11.window"
+const SDL_PROP_WINDOW_EMSCRIPTEN_CANVAS_ID_STRING: cstr = "SDL.window.emscripten.canvas_id"
+const SDL_PROP_WINDOW_EMSCRIPTEN_KEYBOARD_ELEMENT_STRING: cstr = "SDL.window.emscripten.keyboard_element"
+const SDL_WINDOW_SURFACE_VSYNC_DISABLED: i32 = 0
+const SDL_WINDOW_SURFACE_VSYNC_ADAPTIVE: i32 = -1
+const SDL_PROP_FILE_DIALOG_FILTERS_POINTER: cstr = "SDL.filedialog.filters"
+const SDL_PROP_FILE_DIALOG_NFILTERS_NUMBER: cstr = "SDL.filedialog.nfilters"
+const SDL_PROP_FILE_DIALOG_WINDOW_POINTER: cstr = "SDL.filedialog.window"
+const SDL_PROP_FILE_DIALOG_LOCATION_STRING: cstr = "SDL.filedialog.location"
+const SDL_PROP_FILE_DIALOG_MANY_BOOLEAN: cstr = "SDL.filedialog.many"
+const SDL_PROP_FILE_DIALOG_TITLE_STRING: cstr = "SDL.filedialog.title"
+const SDL_PROP_FILE_DIALOG_ACCEPT_STRING: cstr = "SDL.filedialog.accept"
+const SDL_PROP_FILE_DIALOG_CANCEL_STRING: cstr = "SDL.filedialog.cancel"
+const SDL_ELF_NOTE_DLOPEN_PRIORITY_SUGGESTED: cstr = "suggested"
+const SDL_ELF_NOTE_DLOPEN_PRIORITY_RECOMMENDED: cstr = "recommended"
+const SDL_ELF_NOTE_DLOPEN_PRIORITY_REQUIRED: cstr = "required"
+const SDL_ELF_NOTE_DLOPEN_VENDOR: cstr = "FDO"
+const SDL_ELF_NOTE_DLOPEN_TYPE: u32 = 1081871370
+const SDL_STANDARD_GRAVITY: f32 = 9.80665
+const SDL_JOYSTICK_AXIS_MAX: i32 = 32767
+const SDL_JOYSTICK_AXIS_MIN: i32 = -32768
+const SDL_PROP_JOYSTICK_CAP_MONO_LED_BOOLEAN: cstr = "SDL.joystick.cap.mono_led"
+const SDL_PROP_JOYSTICK_CAP_RGB_LED_BOOLEAN: cstr = "SDL.joystick.cap.rgb_led"
+const SDL_PROP_JOYSTICK_CAP_PLAYER_LED_BOOLEAN: cstr = "SDL.joystick.cap.player_led"
+const SDL_PROP_JOYSTICK_CAP_RUMBLE_BOOLEAN: cstr = "SDL.joystick.cap.rumble"
+const SDL_PROP_JOYSTICK_CAP_TRIGGER_RUMBLE_BOOLEAN: cstr = "SDL.joystick.cap.trigger_rumble"
+const SDL_HAT_CENTERED: u32 = 0
+const SDL_HAT_UP: u32 = 1
+const SDL_HAT_RIGHT: u32 = 2
+const SDL_HAT_DOWN: u32 = 4
+const SDL_HAT_LEFT: u32 = 8
+const SDL_HAT_RIGHTUP: u32 = 3
+const SDL_HAT_RIGHTDOWN: u32 = 6
+const SDL_HAT_LEFTUP: u32 = 9
+const SDL_HAT_LEFTDOWN: u32 = 12
+const SDL_PROP_GAMEPAD_CAP_MONO_LED_BOOLEAN: cstr = "SDL.joystick.cap.mono_led"
+const SDL_PROP_GAMEPAD_CAP_RGB_LED_BOOLEAN: cstr = "SDL.joystick.cap.rgb_led"
+const SDL_PROP_GAMEPAD_CAP_PLAYER_LED_BOOLEAN: cstr = "SDL.joystick.cap.player_led"
+const SDL_PROP_GAMEPAD_CAP_RUMBLE_BOOLEAN: cstr = "SDL.joystick.cap.rumble"
+const SDL_PROP_GAMEPAD_CAP_TRIGGER_RUMBLE_BOOLEAN: cstr = "SDL.joystick.cap.trigger_rumble"
+const SDLK_EXTENDED_MASK: u32 = 536870912
+const SDLK_SCANCODE_MASK: u32 = 1073741824
+const SDLK_UNKNOWN: u32 = 0
+const SDLK_RETURN: u32 = 13
+const SDLK_ESCAPE: u32 = 27
+const SDLK_BACKSPACE: u32 = 8
+const SDLK_TAB: u32 = 9
+const SDLK_SPACE: u32 = 32
+const SDLK_EXCLAIM: u32 = 33
+const SDLK_DBLAPOSTROPHE: u32 = 34
+const SDLK_HASH: u32 = 35
+const SDLK_DOLLAR: u32 = 36
+const SDLK_PERCENT: u32 = 37
+const SDLK_AMPERSAND: u32 = 38
+const SDLK_APOSTROPHE: u32 = 39
+const SDLK_LEFTPAREN: u32 = 40
+const SDLK_RIGHTPAREN: u32 = 41
+const SDLK_ASTERISK: u32 = 42
+const SDLK_PLUS: u32 = 43
+const SDLK_COMMA: u32 = 44
+const SDLK_MINUS: u32 = 45
+const SDLK_PERIOD: u32 = 46
+const SDLK_SLASH: u32 = 47
+const SDLK_0: u32 = 48
+const SDLK_1: u32 = 49
+const SDLK_2: u32 = 50
+const SDLK_3: u32 = 51
+const SDLK_4: u32 = 52
+const SDLK_5: u32 = 53
+const SDLK_6: u32 = 54
+const SDLK_7: u32 = 55
+const SDLK_8: u32 = 56
+const SDLK_9: u32 = 57
+const SDLK_COLON: u32 = 58
+const SDLK_SEMICOLON: u32 = 59
+const SDLK_LESS: u32 = 60
+const SDLK_EQUALS: u32 = 61
+const SDLK_GREATER: u32 = 62
+const SDLK_QUESTION: u32 = 63
+const SDLK_AT: u32 = 64
+const SDLK_LEFTBRACKET: u32 = 91
+const SDLK_BACKSLASH: u32 = 92
+const SDLK_RIGHTBRACKET: u32 = 93
+const SDLK_CARET: u32 = 94
+const SDLK_UNDERSCORE: u32 = 95
+const SDLK_GRAVE: u32 = 96
+const SDLK_A: u32 = 97
+const SDLK_B: u32 = 98
+const SDLK_C: u32 = 99
+const SDLK_D: u32 = 100
+const SDLK_E: u32 = 101
+const SDLK_F: u32 = 102
+const SDLK_G: u32 = 103
+const SDLK_H: u32 = 104
+const SDLK_I: u32 = 105
+const SDLK_J: u32 = 106
+const SDLK_K: u32 = 107
+const SDLK_L: u32 = 108
+const SDLK_M: u32 = 109
+const SDLK_N: u32 = 110
+const SDLK_O: u32 = 111
+const SDLK_P: u32 = 112
+const SDLK_Q: u32 = 113
+const SDLK_R: u32 = 114
+const SDLK_S: u32 = 115
+const SDLK_T: u32 = 116
+const SDLK_U: u32 = 117
+const SDLK_V: u32 = 118
+const SDLK_W: u32 = 119
+const SDLK_X: u32 = 120
+const SDLK_Y: u32 = 121
+const SDLK_Z: u32 = 122
+const SDLK_LEFTBRACE: u32 = 123
+const SDLK_PIPE: u32 = 124
+const SDLK_RIGHTBRACE: u32 = 125
+const SDLK_TILDE: u32 = 126
+const SDLK_DELETE: u32 = 127
+const SDLK_PLUSMINUS: u32 = 177
+const SDLK_CAPSLOCK: u32 = 1073741881
+const SDLK_F1: u32 = 1073741882
+const SDLK_F2: u32 = 1073741883
+const SDLK_F3: u32 = 1073741884
+const SDLK_F4: u32 = 1073741885
+const SDLK_F5: u32 = 1073741886
+const SDLK_F6: u32 = 1073741887
+const SDLK_F7: u32 = 1073741888
+const SDLK_F8: u32 = 1073741889
+const SDLK_F9: u32 = 1073741890
+const SDLK_F10: u32 = 1073741891
+const SDLK_F11: u32 = 1073741892
+const SDLK_F12: u32 = 1073741893
+const SDLK_PRINTSCREEN: u32 = 1073741894
+const SDLK_SCROLLLOCK: u32 = 1073741895
+const SDLK_PAUSE: u32 = 1073741896
+const SDLK_INSERT: u32 = 1073741897
+const SDLK_HOME: u32 = 1073741898
+const SDLK_PAGEUP: u32 = 1073741899
+const SDLK_END: u32 = 1073741901
+const SDLK_PAGEDOWN: u32 = 1073741902
+const SDLK_RIGHT: u32 = 1073741903
+const SDLK_LEFT: u32 = 1073741904
+const SDLK_DOWN: u32 = 1073741905
+const SDLK_UP: u32 = 1073741906
+const SDLK_NUMLOCKCLEAR: u32 = 1073741907
+const SDLK_KP_DIVIDE: u32 = 1073741908
+const SDLK_KP_MULTIPLY: u32 = 1073741909
+const SDLK_KP_MINUS: u32 = 1073741910
+const SDLK_KP_PLUS: u32 = 1073741911
+const SDLK_KP_ENTER: u32 = 1073741912
+const SDLK_KP_1: u32 = 1073741913
+const SDLK_KP_2: u32 = 1073741914
+const SDLK_KP_3: u32 = 1073741915
+const SDLK_KP_4: u32 = 1073741916
+const SDLK_KP_5: u32 = 1073741917
+const SDLK_KP_6: u32 = 1073741918
+const SDLK_KP_7: u32 = 1073741919
+const SDLK_KP_8: u32 = 1073741920
+const SDLK_KP_9: u32 = 1073741921
+const SDLK_KP_0: u32 = 1073741922
+const SDLK_KP_PERIOD: u32 = 1073741923
+const SDLK_APPLICATION: u32 = 1073741925
+const SDLK_POWER: u32 = 1073741926
+const SDLK_KP_EQUALS: u32 = 1073741927
+const SDLK_F13: u32 = 1073741928
+const SDLK_F14: u32 = 1073741929
+const SDLK_F15: u32 = 1073741930
+const SDLK_F16: u32 = 1073741931
+const SDLK_F17: u32 = 1073741932
+const SDLK_F18: u32 = 1073741933
+const SDLK_F19: u32 = 1073741934
+const SDLK_F20: u32 = 1073741935
+const SDLK_F21: u32 = 1073741936
+const SDLK_F22: u32 = 1073741937
+const SDLK_F23: u32 = 1073741938
+const SDLK_F24: u32 = 1073741939
+const SDLK_EXECUTE: u32 = 1073741940
+const SDLK_HELP: u32 = 1073741941
+const SDLK_MENU: u32 = 1073741942
+const SDLK_SELECT: u32 = 1073741943
+const SDLK_STOP: u32 = 1073741944
+const SDLK_AGAIN: u32 = 1073741945
+const SDLK_UNDO: u32 = 1073741946
+const SDLK_CUT: u32 = 1073741947
+const SDLK_COPY: u32 = 1073741948
+const SDLK_PASTE: u32 = 1073741949
+const SDLK_FIND: u32 = 1073741950
+const SDLK_MUTE: u32 = 1073741951
+const SDLK_VOLUMEUP: u32 = 1073741952
+const SDLK_VOLUMEDOWN: u32 = 1073741953
+const SDLK_KP_COMMA: u32 = 1073741957
+const SDLK_KP_EQUALSAS400: u32 = 1073741958
+const SDLK_ALTERASE: u32 = 1073741977
+const SDLK_SYSREQ: u32 = 1073741978
+const SDLK_CANCEL: u32 = 1073741979
+const SDLK_CLEAR: u32 = 1073741980
+const SDLK_PRIOR: u32 = 1073741981
+const SDLK_RETURN2: u32 = 1073741982
+const SDLK_SEPARATOR: u32 = 1073741983
+const SDLK_OUT: u32 = 1073741984
+const SDLK_OPER: u32 = 1073741985
+const SDLK_CLEARAGAIN: u32 = 1073741986
+const SDLK_CRSEL: u32 = 1073741987
+const SDLK_EXSEL: u32 = 1073741988
+const SDLK_FRONT: u32 = 1073741989
+const SDLK_KP_00: u32 = 1073742000
+const SDLK_KP_000: u32 = 1073742001
+const SDLK_THOUSANDSSEPARATOR: u32 = 1073742002
+const SDLK_DECIMALSEPARATOR: u32 = 1073742003
+const SDLK_CURRENCYUNIT: u32 = 1073742004
+const SDLK_CURRENCYSUBUNIT: u32 = 1073742005
+const SDLK_KP_LEFTPAREN: u32 = 1073742006
+const SDLK_KP_RIGHTPAREN: u32 = 1073742007
+const SDLK_KP_LEFTBRACE: u32 = 1073742008
+const SDLK_KP_RIGHTBRACE: u32 = 1073742009
+const SDLK_KP_TAB: u32 = 1073742010
+const SDLK_KP_BACKSPACE: u32 = 1073742011
+const SDLK_KP_A: u32 = 1073742012
+const SDLK_KP_B: u32 = 1073742013
+const SDLK_KP_C: u32 = 1073742014
+const SDLK_KP_D: u32 = 1073742015
+const SDLK_KP_E: u32 = 1073742016
+const SDLK_KP_F: u32 = 1073742017
+const SDLK_KP_XOR: u32 = 1073742018
+const SDLK_KP_POWER: u32 = 1073742019
+const SDLK_KP_PERCENT: u32 = 1073742020
+const SDLK_KP_LESS: u32 = 1073742021
+const SDLK_KP_GREATER: u32 = 1073742022
+const SDLK_KP_AMPERSAND: u32 = 1073742023
+const SDLK_KP_DBLAMPERSAND: u32 = 1073742024
+const SDLK_KP_VERTICALBAR: u32 = 1073742025
+const SDLK_KP_DBLVERTICALBAR: u32 = 1073742026
+const SDLK_KP_COLON: u32 = 1073742027
+const SDLK_KP_HASH: u32 = 1073742028
+const SDLK_KP_SPACE: u32 = 1073742029
+const SDLK_KP_AT: u32 = 1073742030
+const SDLK_KP_EXCLAM: u32 = 1073742031
+const SDLK_KP_MEMSTORE: u32 = 1073742032
+const SDLK_KP_MEMRECALL: u32 = 1073742033
+const SDLK_KP_MEMCLEAR: u32 = 1073742034
+const SDLK_KP_MEMADD: u32 = 1073742035
+const SDLK_KP_MEMSUBTRACT: u32 = 1073742036
+const SDLK_KP_MEMMULTIPLY: u32 = 1073742037
+const SDLK_KP_MEMDIVIDE: u32 = 1073742038
+const SDLK_KP_PLUSMINUS: u32 = 1073742039
+const SDLK_KP_CLEAR: u32 = 1073742040
+const SDLK_KP_CLEARENTRY: u32 = 1073742041
+const SDLK_KP_BINARY: u32 = 1073742042
+const SDLK_KP_OCTAL: u32 = 1073742043
+const SDLK_KP_DECIMAL: u32 = 1073742044
+const SDLK_KP_HEXADECIMAL: u32 = 1073742045
+const SDLK_LCTRL: u32 = 1073742048
+const SDLK_LSHIFT: u32 = 1073742049
+const SDLK_LALT: u32 = 1073742050
+const SDLK_LGUI: u32 = 1073742051
+const SDLK_RCTRL: u32 = 1073742052
+const SDLK_RSHIFT: u32 = 1073742053
+const SDLK_RALT: u32 = 1073742054
+const SDLK_RGUI: u32 = 1073742055
+const SDLK_MODE: u32 = 1073742081
+const SDLK_SLEEP: u32 = 1073742082
+const SDLK_WAKE: u32 = 1073742083
+const SDLK_CHANNEL_INCREMENT: u32 = 1073742084
+const SDLK_CHANNEL_DECREMENT: u32 = 1073742085
+const SDLK_MEDIA_PLAY: u32 = 1073742086
+const SDLK_MEDIA_PAUSE: u32 = 1073742087
+const SDLK_MEDIA_RECORD: u32 = 1073742088
+const SDLK_MEDIA_FAST_FORWARD: u32 = 1073742089
+const SDLK_MEDIA_REWIND: u32 = 1073742090
+const SDLK_MEDIA_NEXT_TRACK: u32 = 1073742091
+const SDLK_MEDIA_PREVIOUS_TRACK: u32 = 1073742092
+const SDLK_MEDIA_STOP: u32 = 1073742093
+const SDLK_MEDIA_EJECT: u32 = 1073742094
+const SDLK_MEDIA_PLAY_PAUSE: u32 = 1073742095
+const SDLK_MEDIA_SELECT: u32 = 1073742096
+const SDLK_AC_NEW: u32 = 1073742097
+const SDLK_AC_OPEN: u32 = 1073742098
+const SDLK_AC_CLOSE: u32 = 1073742099
+const SDLK_AC_EXIT: u32 = 1073742100
+const SDLK_AC_SAVE: u32 = 1073742101
+const SDLK_AC_PRINT: u32 = 1073742102
+const SDLK_AC_PROPERTIES: u32 = 1073742103
+const SDLK_AC_SEARCH: u32 = 1073742104
+const SDLK_AC_HOME: u32 = 1073742105
+const SDLK_AC_BACK: u32 = 1073742106
+const SDLK_AC_FORWARD: u32 = 1073742107
+const SDLK_AC_STOP: u32 = 1073742108
+const SDLK_AC_REFRESH: u32 = 1073742109
+const SDLK_AC_BOOKMARKS: u32 = 1073742110
+const SDLK_SOFTLEFT: u32 = 1073742111
+const SDLK_SOFTRIGHT: u32 = 1073742112
+const SDLK_CALL: u32 = 1073742113
+const SDLK_ENDCALL: u32 = 1073742114
+const SDLK_LEFT_TAB: u32 = 536870913
+const SDLK_LEVEL5_SHIFT: u32 = 536870914
+const SDLK_MULTI_KEY_COMPOSE: u32 = 536870915
+const SDLK_LMETA: u32 = 536870916
+const SDLK_RMETA: u32 = 536870917
+const SDLK_LHYPER: u32 = 536870918
+const SDLK_RHYPER: u32 = 536870919
+const SDL_KMOD_NONE: u32 = 0
+const SDL_KMOD_LSHIFT: u32 = 1
+const SDL_KMOD_RSHIFT: u32 = 2
+const SDL_KMOD_LEVEL5: u32 = 4
+const SDL_KMOD_LCTRL: u32 = 64
+const SDL_KMOD_RCTRL: u32 = 128
+const SDL_KMOD_LALT: u32 = 256
+const SDL_KMOD_RALT: u32 = 512
+const SDL_KMOD_LGUI: u32 = 1024
+const SDL_KMOD_RGUI: u32 = 2048
+const SDL_KMOD_NUM: u32 = 4096
+const SDL_KMOD_CAPS: u32 = 8192
+const SDL_KMOD_MODE: u32 = 16384
+const SDL_KMOD_SCROLL: u32 = 32768
+const SDL_KMOD_CTRL: u32 = 192
+const SDL_KMOD_SHIFT: u32 = 3
+const SDL_KMOD_ALT: u32 = 768
+const SDL_KMOD_GUI: u32 = 3072
+const SDL_PROP_TEXTINPUT_TYPE_NUMBER: cstr = "SDL.textinput.type"
+const SDL_PROP_TEXTINPUT_CAPITALIZATION_NUMBER: cstr = "SDL.textinput.capitalization"
+const SDL_PROP_TEXTINPUT_AUTOCORRECT_BOOLEAN: cstr = "SDL.textinput.autocorrect"
+const SDL_PROP_TEXTINPUT_MULTILINE_BOOLEAN: cstr = "SDL.textinput.multiline"
+const SDL_PROP_TEXTINPUT_ANDROID_INPUTTYPE_NUMBER: cstr = "SDL.textinput.android.inputtype"
+const SDL_BUTTON_LEFT: i32 = 1
+const SDL_BUTTON_MIDDLE: i32 = 2
+const SDL_BUTTON_RIGHT: i32 = 3
+const SDL_BUTTON_X1: i32 = 4
+const SDL_BUTTON_X2: i32 = 5
+const SDL_PEN_INPUT_DOWN: u32 = 1
+const SDL_PEN_INPUT_BUTTON_1: u32 = 2
+const SDL_PEN_INPUT_BUTTON_2: u32 = 4
+const SDL_PEN_INPUT_BUTTON_3: u32 = 8
+const SDL_PEN_INPUT_BUTTON_4: u32 = 16
+const SDL_PEN_INPUT_BUTTON_5: u32 = 32
+const SDL_PEN_INPUT_ERASER_TIP: u32 = 1073741824
+const SDL_PEN_INPUT_IN_PROXIMITY: u32 = 2147483648
+const SDL_GLOB_CASEINSENSITIVE: u32 = 1
+const SDL_GPU_TEXTUREUSAGE_SAMPLER: u32 = 1
+const SDL_GPU_TEXTUREUSAGE_COLOR_TARGET: u32 = 2
+const SDL_GPU_TEXTUREUSAGE_DEPTH_STENCIL_TARGET: u32 = 4
+const SDL_GPU_TEXTUREUSAGE_GRAPHICS_STORAGE_READ: u32 = 8
+const SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_READ: u32 = 16
+const SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_WRITE: u32 = 32
+const SDL_GPU_TEXTUREUSAGE_COMPUTE_STORAGE_SIMULTANEOUS_READ_WRITE: u32 = 64
+const SDL_GPU_BUFFERUSAGE_VERTEX: u32 = 1
+const SDL_GPU_BUFFERUSAGE_INDEX: u32 = 2
+const SDL_GPU_BUFFERUSAGE_INDIRECT: u32 = 4
+const SDL_GPU_BUFFERUSAGE_GRAPHICS_STORAGE_READ: u32 = 8
+const SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_READ: u32 = 16
+const SDL_GPU_BUFFERUSAGE_COMPUTE_STORAGE_WRITE: u32 = 32
+const SDL_GPU_SHADERFORMAT_INVALID: i32 = 0
+const SDL_GPU_SHADERFORMAT_PRIVATE: u32 = 1
+const SDL_GPU_SHADERFORMAT_SPIRV: u32 = 2
+const SDL_GPU_SHADERFORMAT_DXBC: u32 = 4
+const SDL_GPU_SHADERFORMAT_DXIL: u32 = 8
+const SDL_GPU_SHADERFORMAT_MSL: u32 = 16
+const SDL_GPU_SHADERFORMAT_METALLIB: u32 = 32
+const SDL_GPU_COLORCOMPONENT_R: u32 = 1
+const SDL_GPU_COLORCOMPONENT_G: u32 = 2
+const SDL_GPU_COLORCOMPONENT_B: u32 = 4
+const SDL_GPU_COLORCOMPONENT_A: u32 = 8
+const SDL_PROP_GPU_DEVICE_CREATE_DEBUGMODE_BOOLEAN: cstr = "SDL.gpu.device.create.debugmode"
+const SDL_PROP_GPU_DEVICE_CREATE_PREFERLOWPOWER_BOOLEAN: cstr = "SDL.gpu.device.create.preferlowpower"
+const SDL_PROP_GPU_DEVICE_CREATE_VERBOSE_BOOLEAN: cstr = "SDL.gpu.device.create.verbose"
+const SDL_PROP_GPU_DEVICE_CREATE_NAME_STRING: cstr = "SDL.gpu.device.create.name"
+const SDL_PROP_GPU_DEVICE_CREATE_FEATURE_CLIP_DISTANCE_BOOLEAN: cstr = "SDL.gpu.device.create.feature.clip_distance"
+const SDL_PROP_GPU_DEVICE_CREATE_FEATURE_DEPTH_CLAMPING_BOOLEAN: cstr = "SDL.gpu.device.create.feature.depth_clamping"
+const SDL_PROP_GPU_DEVICE_CREATE_FEATURE_INDIRECT_DRAW_FIRST_INSTANCE_BOOLEAN: cstr = "SDL.gpu.device.create.feature.indirect_draw_first_instance"
+const SDL_PROP_GPU_DEVICE_CREATE_FEATURE_ANISOTROPY_BOOLEAN: cstr = "SDL.gpu.device.create.feature.anisotropy"
+const SDL_PROP_GPU_DEVICE_CREATE_SHADERS_PRIVATE_BOOLEAN: cstr = "SDL.gpu.device.create.shaders.private"
+const SDL_PROP_GPU_DEVICE_CREATE_SHADERS_SPIRV_BOOLEAN: cstr = "SDL.gpu.device.create.shaders.spirv"
+const SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXBC_BOOLEAN: cstr = "SDL.gpu.device.create.shaders.dxbc"
+const SDL_PROP_GPU_DEVICE_CREATE_SHADERS_DXIL_BOOLEAN: cstr = "SDL.gpu.device.create.shaders.dxil"
+const SDL_PROP_GPU_DEVICE_CREATE_SHADERS_MSL_BOOLEAN: cstr = "SDL.gpu.device.create.shaders.msl"
+const SDL_PROP_GPU_DEVICE_CREATE_SHADERS_METALLIB_BOOLEAN: cstr = "SDL.gpu.device.create.shaders.metallib"
+const SDL_PROP_GPU_DEVICE_CREATE_D3D12_ALLOW_FEWER_RESOURCE_SLOTS_BOOLEAN: cstr = "SDL.gpu.device.create.d3d12.allowtier1resourcebinding"
+const SDL_PROP_GPU_DEVICE_CREATE_D3D12_SEMANTIC_NAME_STRING: cstr = "SDL.gpu.device.create.d3d12.semantic"
+const SDL_PROP_GPU_DEVICE_CREATE_D3D12_AGILITY_SDK_VERSION_NUMBER: cstr = "SDL.gpu.device.create.d3d12.agility_sdk_version"
+const SDL_PROP_GPU_DEVICE_CREATE_D3D12_AGILITY_SDK_PATH_STRING: cstr = "SDL.gpu.device.create.d3d12.agility_sdk_path"
+const SDL_PROP_GPU_DEVICE_CREATE_VULKAN_REQUIRE_HARDWARE_ACCELERATION_BOOLEAN: cstr = "SDL.gpu.device.create.vulkan.requirehardwareacceleration"
+const SDL_PROP_GPU_DEVICE_CREATE_VULKAN_OPTIONS_POINTER: cstr = "SDL.gpu.device.create.vulkan.options"
+const SDL_PROP_GPU_DEVICE_CREATE_METAL_ALLOW_MACFAMILY1_BOOLEAN: cstr = "SDL.gpu.device.create.metal.allowmacfamily1"
+const SDL_PROP_GPU_DEVICE_NAME_STRING: cstr = "SDL.gpu.device.name"
+const SDL_PROP_GPU_DEVICE_DRIVER_NAME_STRING: cstr = "SDL.gpu.device.driver_name"
+const SDL_PROP_GPU_DEVICE_DRIVER_VERSION_STRING: cstr = "SDL.gpu.device.driver_version"
+const SDL_PROP_GPU_DEVICE_DRIVER_INFO_STRING: cstr = "SDL.gpu.device.driver_info"
+const SDL_PROP_GPU_COMPUTEPIPELINE_CREATE_NAME_STRING: cstr = "SDL.gpu.computepipeline.create.name"
+const SDL_PROP_GPU_GRAPHICSPIPELINE_CREATE_NAME_STRING: cstr = "SDL.gpu.graphicspipeline.create.name"
+const SDL_PROP_GPU_SAMPLER_CREATE_NAME_STRING: cstr = "SDL.gpu.sampler.create.name"
+const SDL_PROP_GPU_SHADER_CREATE_NAME_STRING: cstr = "SDL.gpu.shader.create.name"
+const SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_R_FLOAT: cstr = "SDL.gpu.texture.create.d3d12.clear.r"
+const SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_G_FLOAT: cstr = "SDL.gpu.texture.create.d3d12.clear.g"
+const SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_B_FLOAT: cstr = "SDL.gpu.texture.create.d3d12.clear.b"
+const SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_A_FLOAT: cstr = "SDL.gpu.texture.create.d3d12.clear.a"
+const SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_DEPTH_FLOAT: cstr = "SDL.gpu.texture.create.d3d12.clear.depth"
+const SDL_PROP_GPU_TEXTURE_CREATE_D3D12_CLEAR_STENCIL_NUMBER: cstr = "SDL.gpu.texture.create.d3d12.clear.stencil"
+const SDL_PROP_GPU_TEXTURE_CREATE_NAME_STRING: cstr = "SDL.gpu.texture.create.name"
+const SDL_PROP_GPU_BUFFER_CREATE_NAME_STRING: cstr = "SDL.gpu.buffer.create.name"
+const SDL_PROP_GPU_TRANSFERBUFFER_CREATE_NAME_STRING: cstr = "SDL.gpu.transferbuffer.create.name"
+const SDL_HAPTIC_INFINITY: u32 = 4294967295
+const SDL_HAPTIC_CONSTANT: u32 = 1
+const SDL_HAPTIC_SINE: u32 = 2
+const SDL_HAPTIC_SQUARE: u32 = 4
+const SDL_HAPTIC_TRIANGLE: u32 = 8
+const SDL_HAPTIC_SAWTOOTHUP: u32 = 16
+const SDL_HAPTIC_SAWTOOTHDOWN: u32 = 32
+const SDL_HAPTIC_RAMP: u32 = 64
+const SDL_HAPTIC_SPRING: u32 = 128
+const SDL_HAPTIC_DAMPER: u32 = 256
+const SDL_HAPTIC_INERTIA: u32 = 512
+const SDL_HAPTIC_FRICTION: u32 = 1024
+const SDL_HAPTIC_LEFTRIGHT: u32 = 2048
+const SDL_HAPTIC_RESERVED1: u32 = 4096
+const SDL_HAPTIC_RESERVED2: u32 = 8192
+const SDL_HAPTIC_RESERVED3: u32 = 16384
+const SDL_HAPTIC_CUSTOM: u32 = 32768
+const SDL_HAPTIC_GAIN: u32 = 65536
+const SDL_HAPTIC_AUTOCENTER: u32 = 131072
+const SDL_HAPTIC_STATUS: u32 = 262144
+const SDL_HAPTIC_PAUSE: u32 = 524288
+const SDL_HAPTIC_POLAR: i32 = 0
+const SDL_HAPTIC_CARTESIAN: i32 = 1
+const SDL_HAPTIC_SPHERICAL: i32 = 2
+const SDL_HAPTIC_STEERING_AXIS: i32 = 3
+const SDL_PROP_HIDAPI_LIBUSB_DEVICE_HANDLE_POINTER: cstr = "SDL.hidapi.libusb.device.handle"
+const SDL_HINT_ALLOW_ALT_TAB_WHILE_GRABBED: cstr = "SDL_ALLOW_ALT_TAB_WHILE_GRABBED"
+const SDL_HINT_ANDROID_ALLOW_RECREATE_ACTIVITY: cstr = "SDL_ANDROID_ALLOW_RECREATE_ACTIVITY"
+const SDL_HINT_ANDROID_BLOCK_ON_PAUSE: cstr = "SDL_ANDROID_BLOCK_ON_PAUSE"
+const SDL_HINT_ANDROID_LOW_LATENCY_AUDIO: cstr = "SDL_ANDROID_LOW_LATENCY_AUDIO"
+const SDL_HINT_ANDROID_AAUDIO_INPUT_PRESET: cstr = "SDL_ANDROID_AAUDIO_INPUT_PRESET"
+const SDL_HINT_ANDROID_TRAP_BACK_BUTTON: cstr = "SDL_ANDROID_TRAP_BACK_BUTTON"
+const SDL_HINT_APP_ID: cstr = "SDL_APP_ID"
+const SDL_HINT_APP_NAME: cstr = "SDL_APP_NAME"
+const SDL_HINT_APPLE_TV_CONTROLLER_UI_EVENTS: cstr = "SDL_APPLE_TV_CONTROLLER_UI_EVENTS"
+const SDL_HINT_APPLE_TV_REMOTE_ALLOW_ROTATION: cstr = "SDL_APPLE_TV_REMOTE_ALLOW_ROTATION"
+const SDL_HINT_AUDIO_ALSA_DEFAULT_DEVICE: cstr = "SDL_AUDIO_ALSA_DEFAULT_DEVICE"
+const SDL_HINT_AUDIO_ALSA_DEFAULT_PLAYBACK_DEVICE: cstr = "SDL_AUDIO_ALSA_DEFAULT_PLAYBACK_DEVICE"
+const SDL_HINT_AUDIO_ALSA_DEFAULT_RECORDING_DEVICE: cstr = "SDL_AUDIO_ALSA_DEFAULT_RECORDING_DEVICE"
+const SDL_HINT_AUDIO_CATEGORY: cstr = "SDL_AUDIO_CATEGORY"
+const SDL_HINT_AUDIO_CHANNELS: cstr = "SDL_AUDIO_CHANNELS"
+const SDL_HINT_AUDIO_DEVICE_APP_ICON_NAME: cstr = "SDL_AUDIO_DEVICE_APP_ICON_NAME"
+const SDL_HINT_AUDIO_DEVICE_SAMPLE_FRAMES: cstr = "SDL_AUDIO_DEVICE_SAMPLE_FRAMES"
+const SDL_HINT_AUDIO_DEVICE_STREAM_NAME: cstr = "SDL_AUDIO_DEVICE_STREAM_NAME"
+const SDL_HINT_AUDIO_DEVICE_STREAM_ROLE: cstr = "SDL_AUDIO_DEVICE_STREAM_ROLE"
+const SDL_HINT_AUDIO_DEVICE_RAW_STREAM: cstr = "SDL_AUDIO_DEVICE_RAW_STREAM"
+const SDL_HINT_AUDIO_DISK_INPUT_FILE: cstr = "SDL_AUDIO_DISK_INPUT_FILE"
+const SDL_HINT_AUDIO_DISK_OUTPUT_FILE: cstr = "SDL_AUDIO_DISK_OUTPUT_FILE"
+const SDL_HINT_AUDIO_DISK_TIMESCALE: cstr = "SDL_AUDIO_DISK_TIMESCALE"
+const SDL_HINT_AUDIO_DRIVER: cstr = "SDL_AUDIO_DRIVER"
+const SDL_HINT_AUDIO_DUMMY_TIMESCALE: cstr = "SDL_AUDIO_DUMMY_TIMESCALE"
+const SDL_HINT_AUDIO_FORMAT: cstr = "SDL_AUDIO_FORMAT"
+const SDL_HINT_AUDIO_FREQUENCY: cstr = "SDL_AUDIO_FREQUENCY"
+const SDL_HINT_AUDIO_INCLUDE_MONITORS: cstr = "SDL_AUDIO_INCLUDE_MONITORS"
+const SDL_HINT_AUTO_UPDATE_JOYSTICKS: cstr = "SDL_AUTO_UPDATE_JOYSTICKS"
+const SDL_HINT_AUTO_UPDATE_SENSORS: cstr = "SDL_AUTO_UPDATE_SENSORS"
+const SDL_HINT_BMP_SAVE_LEGACY_FORMAT: cstr = "SDL_BMP_SAVE_LEGACY_FORMAT"
+const SDL_HINT_CAMERA_DRIVER: cstr = "SDL_CAMERA_DRIVER"
+const SDL_HINT_CPU_FEATURE_MASK: cstr = "SDL_CPU_FEATURE_MASK"
+const SDL_HINT_JOYSTICK_DIRECTINPUT: cstr = "SDL_JOYSTICK_DIRECTINPUT"
+const SDL_HINT_FILE_DIALOG_DRIVER: cstr = "SDL_FILE_DIALOG_DRIVER"
+const SDL_HINT_DISPLAY_USABLE_BOUNDS: cstr = "SDL_DISPLAY_USABLE_BOUNDS"
+const SDL_HINT_INVALID_PARAM_CHECKS: cstr = "SDL_INVALID_PARAM_CHECKS"
+const SDL_HINT_EMSCRIPTEN_ASYNCIFY: cstr = "SDL_EMSCRIPTEN_ASYNCIFY"
+const SDL_HINT_EMSCRIPTEN_CANVAS_SELECTOR: cstr = "SDL_EMSCRIPTEN_CANVAS_SELECTOR"
+const SDL_HINT_EMSCRIPTEN_KEYBOARD_ELEMENT: cstr = "SDL_EMSCRIPTEN_KEYBOARD_ELEMENT"
+const SDL_HINT_ENABLE_SCREEN_KEYBOARD: cstr = "SDL_ENABLE_SCREEN_KEYBOARD"
+const SDL_HINT_ENABLE_STEAM_SCREEN_KEYBOARD: cstr = "SDL_ENABLE_STEAM_SCREEN_KEYBOARD"
+const SDL_HINT_EVDEV_DEVICES: cstr = "SDL_EVDEV_DEVICES"
+const SDL_HINT_EVENT_LOGGING: cstr = "SDL_EVENT_LOGGING"
+const SDL_HINT_FORCE_RAISEWINDOW: cstr = "SDL_FORCE_RAISEWINDOW"
+const SDL_HINT_FRAMEBUFFER_ACCELERATION: cstr = "SDL_FRAMEBUFFER_ACCELERATION"
+const SDL_HINT_GAMECONTROLLERCONFIG: cstr = "SDL_GAMECONTROLLERCONFIG"
+const SDL_HINT_GAMECONTROLLERCONFIG_FILE: cstr = "SDL_GAMECONTROLLERCONFIG_FILE"
+const SDL_HINT_GAMECONTROLLERTYPE: cstr = "SDL_GAMECONTROLLERTYPE"
+const SDL_HINT_GAMECONTROLLER_IGNORE_DEVICES: cstr = "SDL_GAMECONTROLLER_IGNORE_DEVICES"
+const SDL_HINT_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT: cstr = "SDL_GAMECONTROLLER_IGNORE_DEVICES_EXCEPT"
+const SDL_HINT_GAMECONTROLLER_SENSOR_FUSION: cstr = "SDL_GAMECONTROLLER_SENSOR_FUSION"
+const SDL_HINT_GDK_TEXTINPUT_DEFAULT_TEXT: cstr = "SDL_GDK_TEXTINPUT_DEFAULT_TEXT"
+const SDL_HINT_GDK_TEXTINPUT_DESCRIPTION: cstr = "SDL_GDK_TEXTINPUT_DESCRIPTION"
+const SDL_HINT_GDK_TEXTINPUT_MAX_LENGTH: cstr = "SDL_GDK_TEXTINPUT_MAX_LENGTH"
+const SDL_HINT_GDK_TEXTINPUT_SCOPE: cstr = "SDL_GDK_TEXTINPUT_SCOPE"
+const SDL_HINT_GDK_TEXTINPUT_TITLE: cstr = "SDL_GDK_TEXTINPUT_TITLE"
+const SDL_HINT_HIDAPI_LIBUSB: cstr = "SDL_HIDAPI_LIBUSB"
+const SDL_HINT_HIDAPI_LIBUSB_GAMECUBE: cstr = "SDL_HIDAPI_LIBUSB_GAMECUBE"
+const SDL_HINT_HIDAPI_LIBUSB_WHITELIST: cstr = "SDL_HIDAPI_LIBUSB_WHITELIST"
+const SDL_HINT_HIDAPI_UDEV: cstr = "SDL_HIDAPI_UDEV"
+const SDL_HINT_GPU_DRIVER: cstr = "SDL_GPU_DRIVER"
+const SDL_HINT_HIDAPI_ENUMERATE_ONLY_CONTROLLERS: cstr = "SDL_HIDAPI_ENUMERATE_ONLY_CONTROLLERS"
+const SDL_HINT_HIDAPI_IGNORE_DEVICES: cstr = "SDL_HIDAPI_IGNORE_DEVICES"
+const SDL_HINT_IME_IMPLEMENTED_UI: cstr = "SDL_IME_IMPLEMENTED_UI"
+const SDL_HINT_IOS_HIDE_HOME_INDICATOR: cstr = "SDL_IOS_HIDE_HOME_INDICATOR"
+const SDL_HINT_JOYSTICK_ALLOW_BACKGROUND_EVENTS: cstr = "SDL_JOYSTICK_ALLOW_BACKGROUND_EVENTS"
+const SDL_HINT_JOYSTICK_ARCADESTICK_DEVICES: cstr = "SDL_JOYSTICK_ARCADESTICK_DEVICES"
+const SDL_HINT_JOYSTICK_ARCADESTICK_DEVICES_EXCLUDED: cstr = "SDL_JOYSTICK_ARCADESTICK_DEVICES_EXCLUDED"
+const SDL_HINT_JOYSTICK_BLACKLIST_DEVICES: cstr = "SDL_JOYSTICK_BLACKLIST_DEVICES"
+const SDL_HINT_JOYSTICK_BLACKLIST_DEVICES_EXCLUDED: cstr = "SDL_JOYSTICK_BLACKLIST_DEVICES_EXCLUDED"
+const SDL_HINT_JOYSTICK_DEVICE: cstr = "SDL_JOYSTICK_DEVICE"
+const SDL_HINT_JOYSTICK_ENHANCED_REPORTS: cstr = "SDL_JOYSTICK_ENHANCED_REPORTS"
+const SDL_HINT_JOYSTICK_FLIGHTSTICK_DEVICES: cstr = "SDL_JOYSTICK_FLIGHTSTICK_DEVICES"
+const SDL_HINT_JOYSTICK_FLIGHTSTICK_DEVICES_EXCLUDED: cstr = "SDL_JOYSTICK_FLIGHTSTICK_DEVICES_EXCLUDED"
+const SDL_HINT_JOYSTICK_GAMEINPUT: cstr = "SDL_JOYSTICK_GAMEINPUT"
+const SDL_HINT_JOYSTICK_GAMEINPUT_RAW: cstr = "SDL_JOYSTICK_GAMEINPUT_RAW"
+const SDL_HINT_JOYSTICK_GAMECUBE_DEVICES: cstr = "SDL_JOYSTICK_GAMECUBE_DEVICES"
+const SDL_HINT_JOYSTICK_GAMECUBE_DEVICES_EXCLUDED: cstr = "SDL_JOYSTICK_GAMECUBE_DEVICES_EXCLUDED"
+const SDL_HINT_JOYSTICK_HIDAPI: cstr = "SDL_JOYSTICK_HIDAPI"
+const SDL_HINT_JOYSTICK_HIDAPI_COMBINE_JOY_CONS: cstr = "SDL_JOYSTICK_HIDAPI_COMBINE_JOY_CONS"
+const SDL_HINT_JOYSTICK_HIDAPI_GAMECUBE: cstr = "SDL_JOYSTICK_HIDAPI_GAMECUBE"
+const SDL_HINT_JOYSTICK_HIDAPI_GAMECUBE_RUMBLE_BRAKE: cstr = "SDL_JOYSTICK_HIDAPI_GAMECUBE_RUMBLE_BRAKE"
+const SDL_HINT_JOYSTICK_HIDAPI_JOY_CONS: cstr = "SDL_JOYSTICK_HIDAPI_JOY_CONS"
+const SDL_HINT_JOYSTICK_HIDAPI_JOYCON_HOME_LED: cstr = "SDL_JOYSTICK_HIDAPI_JOYCON_HOME_LED"
+const SDL_HINT_JOYSTICK_HIDAPI_LUNA: cstr = "SDL_JOYSTICK_HIDAPI_LUNA"
+const SDL_HINT_JOYSTICK_HIDAPI_NINTENDO_CLASSIC: cstr = "SDL_JOYSTICK_HIDAPI_NINTENDO_CLASSIC"
+const SDL_HINT_JOYSTICK_HIDAPI_PS3: cstr = "SDL_JOYSTICK_HIDAPI_PS3"
+const SDL_HINT_JOYSTICK_HIDAPI_PS3_SIXAXIS_DRIVER: cstr = "SDL_JOYSTICK_HIDAPI_PS3_SIXAXIS_DRIVER"
+const SDL_HINT_JOYSTICK_HIDAPI_PS4: cstr = "SDL_JOYSTICK_HIDAPI_PS4"
+const SDL_HINT_JOYSTICK_HIDAPI_PS4_REPORT_INTERVAL: cstr = "SDL_JOYSTICK_HIDAPI_PS4_REPORT_INTERVAL"
+const SDL_HINT_JOYSTICK_HIDAPI_PS5: cstr = "SDL_JOYSTICK_HIDAPI_PS5"
+const SDL_HINT_JOYSTICK_HIDAPI_PS5_PLAYER_LED: cstr = "SDL_JOYSTICK_HIDAPI_PS5_PLAYER_LED"
+const SDL_HINT_JOYSTICK_HIDAPI_SHIELD: cstr = "SDL_JOYSTICK_HIDAPI_SHIELD"
+const SDL_HINT_JOYSTICK_HIDAPI_STADIA: cstr = "SDL_JOYSTICK_HIDAPI_STADIA"
+const SDL_HINT_JOYSTICK_HIDAPI_STEAM: cstr = "SDL_JOYSTICK_HIDAPI_STEAM"
+const SDL_HINT_JOYSTICK_HIDAPI_STEAM_HOME_LED: cstr = "SDL_JOYSTICK_HIDAPI_STEAM_HOME_LED"
+const SDL_HINT_JOYSTICK_HIDAPI_STEAMDECK: cstr = "SDL_JOYSTICK_HIDAPI_STEAMDECK"
+const SDL_HINT_JOYSTICK_HIDAPI_STEAM_HORI: cstr = "SDL_JOYSTICK_HIDAPI_STEAM_HORI"
+const SDL_HINT_JOYSTICK_HIDAPI_LG4FF: cstr = "SDL_JOYSTICK_HIDAPI_LG4FF"
+const SDL_HINT_JOYSTICK_HIDAPI_8BITDO: cstr = "SDL_JOYSTICK_HIDAPI_8BITDO"
+const SDL_HINT_JOYSTICK_HIDAPI_SINPUT: cstr = "SDL_JOYSTICK_HIDAPI_SINPUT"
+const SDL_HINT_JOYSTICK_HIDAPI_ZUIKI: cstr = "SDL_JOYSTICK_HIDAPI_ZUIKI"
+const SDL_HINT_JOYSTICK_HIDAPI_FLYDIGI: cstr = "SDL_JOYSTICK_HIDAPI_FLYDIGI"
+const SDL_HINT_JOYSTICK_HIDAPI_SWITCH: cstr = "SDL_JOYSTICK_HIDAPI_SWITCH"
+const SDL_HINT_JOYSTICK_HIDAPI_SWITCH_HOME_LED: cstr = "SDL_JOYSTICK_HIDAPI_SWITCH_HOME_LED"
+const SDL_HINT_JOYSTICK_HIDAPI_SWITCH_PLAYER_LED: cstr = "SDL_JOYSTICK_HIDAPI_SWITCH_PLAYER_LED"
+const SDL_HINT_JOYSTICK_HIDAPI_SWITCH2: cstr = "SDL_JOYSTICK_HIDAPI_SWITCH2"
+const SDL_HINT_JOYSTICK_HIDAPI_VERTICAL_JOY_CONS: cstr = "SDL_JOYSTICK_HIDAPI_VERTICAL_JOY_CONS"
+const SDL_HINT_JOYSTICK_HIDAPI_WII: cstr = "SDL_JOYSTICK_HIDAPI_WII"
+const SDL_HINT_JOYSTICK_HIDAPI_WII_PLAYER_LED: cstr = "SDL_JOYSTICK_HIDAPI_WII_PLAYER_LED"
+const SDL_HINT_JOYSTICK_HIDAPI_XBOX: cstr = "SDL_JOYSTICK_HIDAPI_XBOX"
+const SDL_HINT_JOYSTICK_HIDAPI_XBOX_360: cstr = "SDL_JOYSTICK_HIDAPI_XBOX_360"
+const SDL_HINT_JOYSTICK_HIDAPI_XBOX_360_PLAYER_LED: cstr = "SDL_JOYSTICK_HIDAPI_XBOX_360_PLAYER_LED"
+const SDL_HINT_JOYSTICK_HIDAPI_XBOX_360_WIRELESS: cstr = "SDL_JOYSTICK_HIDAPI_XBOX_360_WIRELESS"
+const SDL_HINT_JOYSTICK_HIDAPI_XBOX_ONE: cstr = "SDL_JOYSTICK_HIDAPI_XBOX_ONE"
+const SDL_HINT_JOYSTICK_HIDAPI_XBOX_ONE_HOME_LED: cstr = "SDL_JOYSTICK_HIDAPI_XBOX_ONE_HOME_LED"
+const SDL_HINT_JOYSTICK_HIDAPI_GIP: cstr = "SDL_JOYSTICK_HIDAPI_GIP"
+const SDL_HINT_JOYSTICK_HIDAPI_GIP_RESET_FOR_METADATA: cstr = "SDL_JOYSTICK_HIDAPI_GIP_RESET_FOR_METADATA"
+const SDL_HINT_JOYSTICK_IOKIT: cstr = "SDL_JOYSTICK_IOKIT"
+const SDL_HINT_JOYSTICK_LINUX_CLASSIC: cstr = "SDL_JOYSTICK_LINUX_CLASSIC"
+const SDL_HINT_JOYSTICK_LINUX_DEADZONES: cstr = "SDL_JOYSTICK_LINUX_DEADZONES"
+const SDL_HINT_JOYSTICK_LINUX_DIGITAL_HATS: cstr = "SDL_JOYSTICK_LINUX_DIGITAL_HATS"
+const SDL_HINT_JOYSTICK_LINUX_HAT_DEADZONES: cstr = "SDL_JOYSTICK_LINUX_HAT_DEADZONES"
+const SDL_HINT_JOYSTICK_MFI: cstr = "SDL_JOYSTICK_MFI"
+const SDL_HINT_JOYSTICK_RAWINPUT: cstr = "SDL_JOYSTICK_RAWINPUT"
+const SDL_HINT_JOYSTICK_RAWINPUT_CORRELATE_XINPUT: cstr = "SDL_JOYSTICK_RAWINPUT_CORRELATE_XINPUT"
+const SDL_HINT_JOYSTICK_ROG_CHAKRAM: cstr = "SDL_JOYSTICK_ROG_CHAKRAM"
+const SDL_HINT_JOYSTICK_THREAD: cstr = "SDL_JOYSTICK_THREAD"
+const SDL_HINT_JOYSTICK_THROTTLE_DEVICES: cstr = "SDL_JOYSTICK_THROTTLE_DEVICES"
+const SDL_HINT_JOYSTICK_THROTTLE_DEVICES_EXCLUDED: cstr = "SDL_JOYSTICK_THROTTLE_DEVICES_EXCLUDED"
+const SDL_HINT_JOYSTICK_WGI: cstr = "SDL_JOYSTICK_WGI"
+const SDL_HINT_JOYSTICK_WHEEL_DEVICES: cstr = "SDL_JOYSTICK_WHEEL_DEVICES"
+const SDL_HINT_JOYSTICK_WHEEL_DEVICES_EXCLUDED: cstr = "SDL_JOYSTICK_WHEEL_DEVICES_EXCLUDED"
+const SDL_HINT_JOYSTICK_ZERO_CENTERED_DEVICES: cstr = "SDL_JOYSTICK_ZERO_CENTERED_DEVICES"
+const SDL_HINT_JOYSTICK_HAPTIC_AXES: cstr = "SDL_JOYSTICK_HAPTIC_AXES"
+const SDL_HINT_KEYCODE_OPTIONS: cstr = "SDL_KEYCODE_OPTIONS"
+const SDL_HINT_KMSDRM_DEVICE_INDEX: cstr = "SDL_KMSDRM_DEVICE_INDEX"
+const SDL_HINT_KMSDRM_REQUIRE_DRM_MASTER: cstr = "SDL_KMSDRM_REQUIRE_DRM_MASTER"
+const SDL_HINT_KMSDRM_ATOMIC: cstr = "SDL_KMSDRM_ATOMIC"
+const SDL_HINT_LOGGING: cstr = "SDL_LOGGING"
+const SDL_HINT_MAC_BACKGROUND_APP: cstr = "SDL_MAC_BACKGROUND_APP"
+const SDL_HINT_MAC_CTRL_CLICK_EMULATE_RIGHT_CLICK: cstr = "SDL_MAC_CTRL_CLICK_EMULATE_RIGHT_CLICK"
+const SDL_HINT_MAC_OPENGL_ASYNC_DISPATCH: cstr = "SDL_MAC_OPENGL_ASYNC_DISPATCH"
+const SDL_HINT_MAC_OPTION_AS_ALT: cstr = "SDL_MAC_OPTION_AS_ALT"
+const SDL_HINT_MAC_SCROLL_MOMENTUM: cstr = "SDL_MAC_SCROLL_MOMENTUM"
+const SDL_HINT_MAC_PRESS_AND_HOLD: cstr = "SDL_MAC_PRESS_AND_HOLD"
+const SDL_HINT_MAIN_CALLBACK_RATE: cstr = "SDL_MAIN_CALLBACK_RATE"
+const SDL_HINT_MOUSE_AUTO_CAPTURE: cstr = "SDL_MOUSE_AUTO_CAPTURE"
+const SDL_HINT_MOUSE_DOUBLE_CLICK_RADIUS: cstr = "SDL_MOUSE_DOUBLE_CLICK_RADIUS"
+const SDL_HINT_MOUSE_DOUBLE_CLICK_TIME: cstr = "SDL_MOUSE_DOUBLE_CLICK_TIME"
+const SDL_HINT_MOUSE_DEFAULT_SYSTEM_CURSOR: cstr = "SDL_MOUSE_DEFAULT_SYSTEM_CURSOR"
+const SDL_HINT_MOUSE_DPI_SCALE_CURSORS: cstr = "SDL_MOUSE_DPI_SCALE_CURSORS"
+const SDL_HINT_MOUSE_EMULATE_WARP_WITH_RELATIVE: cstr = "SDL_MOUSE_EMULATE_WARP_WITH_RELATIVE"
+const SDL_HINT_MOUSE_FOCUS_CLICKTHROUGH: cstr = "SDL_MOUSE_FOCUS_CLICKTHROUGH"
+const SDL_HINT_MOUSE_NORMAL_SPEED_SCALE: cstr = "SDL_MOUSE_NORMAL_SPEED_SCALE"
+const SDL_HINT_MOUSE_RELATIVE_MODE_CENTER: cstr = "SDL_MOUSE_RELATIVE_MODE_CENTER"
+const SDL_HINT_MOUSE_RELATIVE_SPEED_SCALE: cstr = "SDL_MOUSE_RELATIVE_SPEED_SCALE"
+const SDL_HINT_MOUSE_RELATIVE_SYSTEM_SCALE: cstr = "SDL_MOUSE_RELATIVE_SYSTEM_SCALE"
+const SDL_HINT_MOUSE_RELATIVE_WARP_MOTION: cstr = "SDL_MOUSE_RELATIVE_WARP_MOTION"
+const SDL_HINT_MOUSE_RELATIVE_CURSOR_VISIBLE: cstr = "SDL_MOUSE_RELATIVE_CURSOR_VISIBLE"
+const SDL_HINT_MOUSE_TOUCH_EVENTS: cstr = "SDL_MOUSE_TOUCH_EVENTS"
+const SDL_HINT_MUTE_CONSOLE_KEYBOARD: cstr = "SDL_MUTE_CONSOLE_KEYBOARD"
+const SDL_HINT_NO_SIGNAL_HANDLERS: cstr = "SDL_NO_SIGNAL_HANDLERS"
+const SDL_HINT_OPENGL_LIBRARY: cstr = "SDL_OPENGL_LIBRARY"
+const SDL_HINT_EGL_LIBRARY: cstr = "SDL_EGL_LIBRARY"
+const SDL_HINT_OPENGL_ES_DRIVER: cstr = "SDL_OPENGL_ES_DRIVER"
+const SDL_HINT_OPENGL_FORCE_SRGB_FRAMEBUFFER: cstr = "SDL_OPENGL_FORCE_SRGB_FRAMEBUFFER"
+const SDL_HINT_OPENVR_LIBRARY: cstr = "SDL_OPENVR_LIBRARY"
+const SDL_HINT_ORIENTATIONS: cstr = "SDL_ORIENTATIONS"
+const SDL_HINT_POLL_SENTINEL: cstr = "SDL_POLL_SENTINEL"
+const SDL_HINT_PREFERRED_LOCALES: cstr = "SDL_PREFERRED_LOCALES"
+const SDL_HINT_QUIT_ON_LAST_WINDOW_CLOSE: cstr = "SDL_QUIT_ON_LAST_WINDOW_CLOSE"
+const SDL_HINT_RENDER_DIRECT3D_THREADSAFE: cstr = "SDL_RENDER_DIRECT3D_THREADSAFE"
+const SDL_HINT_RENDER_DIRECT3D11_DEBUG: cstr = "SDL_RENDER_DIRECT3D11_DEBUG"
+const SDL_HINT_RENDER_DIRECT3D11_WARP: cstr = "SDL_RENDER_DIRECT3D11_WARP"
+const SDL_HINT_RENDER_VULKAN_DEBUG: cstr = "SDL_RENDER_VULKAN_DEBUG"
+const SDL_HINT_RENDER_GPU_DEBUG: cstr = "SDL_RENDER_GPU_DEBUG"
+const SDL_HINT_RENDER_GPU_LOW_POWER: cstr = "SDL_RENDER_GPU_LOW_POWER"
+const SDL_HINT_RENDER_DRIVER: cstr = "SDL_RENDER_DRIVER"
+const SDL_HINT_RENDER_LINE_METHOD: cstr = "SDL_RENDER_LINE_METHOD"
+const SDL_HINT_RENDER_METAL_PREFER_LOW_POWER_DEVICE: cstr = "SDL_RENDER_METAL_PREFER_LOW_POWER_DEVICE"
+const SDL_HINT_RENDER_VSYNC: cstr = "SDL_RENDER_VSYNC"
+const SDL_HINT_RETURN_KEY_HIDES_IME: cstr = "SDL_RETURN_KEY_HIDES_IME"
+const SDL_HINT_ROG_GAMEPAD_MICE: cstr = "SDL_ROG_GAMEPAD_MICE"
+const SDL_HINT_ROG_GAMEPAD_MICE_EXCLUDED: cstr = "SDL_ROG_GAMEPAD_MICE_EXCLUDED"
+const SDL_HINT_PS2_GS_WIDTH: cstr = "SDL_PS2_GS_WIDTH"
+const SDL_HINT_PS2_GS_HEIGHT: cstr = "SDL_PS2_GS_HEIGHT"
+const SDL_HINT_PS2_GS_PROGRESSIVE: cstr = "SDL_PS2_GS_PROGRESSIVE"
+const SDL_HINT_PS2_GS_MODE: cstr = "SDL_PS2_GS_MODE"
+const SDL_HINT_PS2_GS_COLOR_DEPTH: cstr = "SDL_PS2_GS_COLOR_DEPTH"
+const SDL_HINT_RPI_VIDEO_LAYER: cstr = "SDL_RPI_VIDEO_LAYER"
+const SDL_HINT_SCREENSAVER_INHIBIT_ACTIVITY_NAME: cstr = "SDL_SCREENSAVER_INHIBIT_ACTIVITY_NAME"
+const SDL_HINT_SHUTDOWN_DBUS_ON_QUIT: cstr = "SDL_SHUTDOWN_DBUS_ON_QUIT"
+const SDL_HINT_STORAGE_TITLE_DRIVER: cstr = "SDL_STORAGE_TITLE_DRIVER"
+const SDL_HINT_STORAGE_USER_DRIVER: cstr = "SDL_STORAGE_USER_DRIVER"
+const SDL_HINT_THREAD_FORCE_REALTIME_TIME_CRITICAL: cstr = "SDL_THREAD_FORCE_REALTIME_TIME_CRITICAL"
+const SDL_HINT_THREAD_PRIORITY_POLICY: cstr = "SDL_THREAD_PRIORITY_POLICY"
+const SDL_HINT_TIMER_RESOLUTION: cstr = "SDL_TIMER_RESOLUTION"
+const SDL_HINT_TOUCH_MOUSE_EVENTS: cstr = "SDL_TOUCH_MOUSE_EVENTS"
+const SDL_HINT_TRACKPAD_IS_TOUCH_ONLY: cstr = "SDL_TRACKPAD_IS_TOUCH_ONLY"
+const SDL_HINT_TV_REMOTE_AS_JOYSTICK: cstr = "SDL_TV_REMOTE_AS_JOYSTICK"
+const SDL_HINT_VIDEO_ALLOW_SCREENSAVER: cstr = "SDL_VIDEO_ALLOW_SCREENSAVER"
+const SDL_HINT_VIDEO_DISPLAY_PRIORITY: cstr = "SDL_VIDEO_DISPLAY_PRIORITY"
+const SDL_HINT_VIDEO_DOUBLE_BUFFER: cstr = "SDL_VIDEO_DOUBLE_BUFFER"
+const SDL_HINT_VIDEO_DRIVER: cstr = "SDL_VIDEO_DRIVER"
+const SDL_HINT_VIDEO_DUMMY_SAVE_FRAMES: cstr = "SDL_VIDEO_DUMMY_SAVE_FRAMES"
+const SDL_HINT_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK: cstr = "SDL_VIDEO_EGL_ALLOW_GETDISPLAY_FALLBACK"
+const SDL_HINT_VIDEO_FORCE_EGL: cstr = "SDL_VIDEO_FORCE_EGL"
+const SDL_HINT_VIDEO_MAC_FULLSCREEN_SPACES: cstr = "SDL_VIDEO_MAC_FULLSCREEN_SPACES"
+const SDL_HINT_VIDEO_MAC_FULLSCREEN_MENU_VISIBILITY: cstr = "SDL_VIDEO_MAC_FULLSCREEN_MENU_VISIBILITY"
+const SDL_HINT_VIDEO_METAL_AUTO_RESIZE_DRAWABLE: cstr = "SDL_VIDEO_METAL_AUTO_RESIZE_DRAWABLE"
+const SDL_HINT_VIDEO_MATCH_EXCLUSIVE_MODE_ON_MOVE: cstr = "SDL_VIDEO_MATCH_EXCLUSIVE_MODE_ON_MOVE"
+const SDL_HINT_VIDEO_MINIMIZE_ON_FOCUS_LOSS: cstr = "SDL_VIDEO_MINIMIZE_ON_FOCUS_LOSS"
+const SDL_HINT_VIDEO_OFFSCREEN_SAVE_FRAMES: cstr = "SDL_VIDEO_OFFSCREEN_SAVE_FRAMES"
+const SDL_HINT_VIDEO_SYNC_WINDOW_OPERATIONS: cstr = "SDL_VIDEO_SYNC_WINDOW_OPERATIONS"
+const SDL_HINT_VIDEO_WAYLAND_ALLOW_LIBDECOR: cstr = "SDL_VIDEO_WAYLAND_ALLOW_LIBDECOR"
+const SDL_HINT_VIDEO_WAYLAND_MODE_EMULATION: cstr = "SDL_VIDEO_WAYLAND_MODE_EMULATION"
+const SDL_HINT_VIDEO_WAYLAND_MODE_SCALING: cstr = "SDL_VIDEO_WAYLAND_MODE_SCALING"
+const SDL_HINT_VIDEO_WAYLAND_PREFER_LIBDECOR: cstr = "SDL_VIDEO_WAYLAND_PREFER_LIBDECOR"
+const SDL_HINT_VIDEO_WAYLAND_SCALE_TO_DISPLAY: cstr = "SDL_VIDEO_WAYLAND_SCALE_TO_DISPLAY"
+const SDL_HINT_VIDEO_WIN_D3DCOMPILER: cstr = "SDL_VIDEO_WIN_D3DCOMPILER"
+const SDL_HINT_VIDEO_X11_ENABLE_XSYNC_EXT: cstr = "SDL_VIDEO_X11_ENABLE_XSYNC_EXT"
+const SDL_HINT_VIDEO_X11_EXTERNAL_WINDOW_INPUT: cstr = "SDL_VIDEO_X11_EXTERNAL_WINDOW_INPUT"
+const SDL_HINT_VIDEO_X11_NET_WM_BYPASS_COMPOSITOR: cstr = "SDL_VIDEO_X11_NET_WM_BYPASS_COMPOSITOR"
+const SDL_HINT_VIDEO_X11_NET_WM_PING: cstr = "SDL_VIDEO_X11_NET_WM_PING"
+const SDL_HINT_VIDEO_X11_NODIRECTCOLOR: cstr = "SDL_VIDEO_X11_NODIRECTCOLOR"
+const SDL_HINT_VIDEO_X11_SCALING_FACTOR: cstr = "SDL_VIDEO_X11_SCALING_FACTOR"
+const SDL_HINT_VIDEO_X11_VISUALID: cstr = "SDL_VIDEO_X11_VISUALID"
+const SDL_HINT_VIDEO_X11_WINDOW_VISUALID: cstr = "SDL_VIDEO_X11_WINDOW_VISUALID"
+const SDL_HINT_VIDEO_X11_XRANDR: cstr = "SDL_VIDEO_X11_XRANDR"
+const SDL_HINT_VITA_ENABLE_BACK_TOUCH: cstr = "SDL_VITA_ENABLE_BACK_TOUCH"
+const SDL_HINT_VITA_ENABLE_FRONT_TOUCH: cstr = "SDL_VITA_ENABLE_FRONT_TOUCH"
+const SDL_HINT_VITA_MODULE_PATH: cstr = "SDL_VITA_MODULE_PATH"
+const SDL_HINT_VITA_PVR_INIT: cstr = "SDL_VITA_PVR_INIT"
+const SDL_HINT_VITA_RESOLUTION: cstr = "SDL_VITA_RESOLUTION"
+const SDL_HINT_VITA_PVR_OPENGL: cstr = "SDL_VITA_PVR_OPENGL"
+const SDL_HINT_VITA_TOUCH_MOUSE_DEVICE: cstr = "SDL_VITA_TOUCH_MOUSE_DEVICE"
+const SDL_HINT_VULKAN_DISPLAY: cstr = "SDL_VULKAN_DISPLAY"
+const SDL_HINT_VULKAN_LIBRARY: cstr = "SDL_VULKAN_LIBRARY"
+const SDL_HINT_WAVE_FACT_CHUNK: cstr = "SDL_WAVE_FACT_CHUNK"
+const SDL_HINT_WAVE_CHUNK_LIMIT: cstr = "SDL_WAVE_CHUNK_LIMIT"
+const SDL_HINT_WAVE_RIFF_CHUNK_SIZE: cstr = "SDL_WAVE_RIFF_CHUNK_SIZE"
+const SDL_HINT_WAVE_TRUNCATION: cstr = "SDL_WAVE_TRUNCATION"
+const SDL_HINT_WINDOW_ACTIVATE_WHEN_RAISED: cstr = "SDL_WINDOW_ACTIVATE_WHEN_RAISED"
+const SDL_HINT_WINDOW_ACTIVATE_WHEN_SHOWN: cstr = "SDL_WINDOW_ACTIVATE_WHEN_SHOWN"
+const SDL_HINT_WINDOW_ALLOW_TOPMOST: cstr = "SDL_WINDOW_ALLOW_TOPMOST"
+const SDL_HINT_WINDOW_FRAME_USABLE_WHILE_CURSOR_HIDDEN: cstr = "SDL_WINDOW_FRAME_USABLE_WHILE_CURSOR_HIDDEN"
+const SDL_HINT_WINDOWS_CLOSE_ON_ALT_F4: cstr = "SDL_WINDOWS_CLOSE_ON_ALT_F4"
+const SDL_HINT_WINDOWS_ENABLE_MENU_MNEMONICS: cstr = "SDL_WINDOWS_ENABLE_MENU_MNEMONICS"
+const SDL_HINT_WINDOWS_ENABLE_MESSAGELOOP: cstr = "SDL_WINDOWS_ENABLE_MESSAGELOOP"
+const SDL_HINT_WINDOWS_GAMEINPUT: cstr = "SDL_WINDOWS_GAMEINPUT"
+const SDL_HINT_WINDOWS_RAW_KEYBOARD: cstr = "SDL_WINDOWS_RAW_KEYBOARD"
+const SDL_HINT_WINDOWS_RAW_KEYBOARD_EXCLUDE_HOTKEYS: cstr = "SDL_WINDOWS_RAW_KEYBOARD_EXCLUDE_HOTKEYS"
+const SDL_HINT_WINDOWS_RAW_KEYBOARD_INPUTSINK: cstr = "SDL_WINDOWS_RAW_KEYBOARD_INPUTSINK"
+const SDL_HINT_WINDOWS_FORCE_SEMAPHORE_KERNEL: cstr = "SDL_WINDOWS_FORCE_SEMAPHORE_KERNEL"
+const SDL_HINT_WINDOWS_INTRESOURCE_ICON: cstr = "SDL_WINDOWS_INTRESOURCE_ICON"
+const SDL_HINT_WINDOWS_INTRESOURCE_ICON_SMALL: cstr = "SDL_WINDOWS_INTRESOURCE_ICON_SMALL"
+const SDL_HINT_WINDOWS_USE_D3D9EX: cstr = "SDL_WINDOWS_USE_D3D9EX"
+const SDL_HINT_WINDOWS_ERASE_BACKGROUND_MODE: cstr = "SDL_WINDOWS_ERASE_BACKGROUND_MODE"
+const SDL_HINT_X11_FORCE_OVERRIDE_REDIRECT: cstr = "SDL_X11_FORCE_OVERRIDE_REDIRECT"
+const SDL_HINT_X11_WINDOW_TYPE: cstr = "SDL_X11_WINDOW_TYPE"
+const SDL_HINT_X11_XCB_LIBRARY: cstr = "SDL_X11_XCB_LIBRARY"
+const SDL_HINT_XINPUT_ENABLED: cstr = "SDL_XINPUT_ENABLED"
+const SDL_HINT_ASSERT: cstr = "SDL_ASSERT"
+const SDL_HINT_PEN_MOUSE_EVENTS: cstr = "SDL_PEN_MOUSE_EVENTS"
+const SDL_HINT_PEN_TOUCH_EVENTS: cstr = "SDL_PEN_TOUCH_EVENTS"
+const SDL_INIT_AUDIO: u32 = 16
+const SDL_INIT_VIDEO: u32 = 32
+const SDL_INIT_JOYSTICK: u32 = 512
+const SDL_INIT_HAPTIC: u32 = 4096
+const SDL_INIT_GAMEPAD: u32 = 8192
+const SDL_INIT_EVENTS: u32 = 16384
+const SDL_INIT_SENSOR: u32 = 32768
+const SDL_INIT_CAMERA: u32 = 65536
+const SDL_PROP_APP_METADATA_NAME_STRING: cstr = "SDL.app.metadata.name"
+const SDL_PROP_APP_METADATA_VERSION_STRING: cstr = "SDL.app.metadata.version"
+const SDL_PROP_APP_METADATA_IDENTIFIER_STRING: cstr = "SDL.app.metadata.identifier"
+const SDL_PROP_APP_METADATA_CREATOR_STRING: cstr = "SDL.app.metadata.creator"
+const SDL_PROP_APP_METADATA_COPYRIGHT_STRING: cstr = "SDL.app.metadata.copyright"
+const SDL_PROP_APP_METADATA_URL_STRING: cstr = "SDL.app.metadata.url"
+const SDL_PROP_APP_METADATA_TYPE_STRING: cstr = "SDL.app.metadata.type"
+const SDL_MESSAGEBOX_ERROR: u32 = 16
+const SDL_MESSAGEBOX_WARNING: u32 = 32
+const SDL_MESSAGEBOX_INFORMATION: u32 = 64
+const SDL_MESSAGEBOX_BUTTONS_LEFT_TO_RIGHT: u32 = 128
+const SDL_MESSAGEBOX_BUTTONS_RIGHT_TO_LEFT: u32 = 256
+const SDL_MESSAGEBOX_BUTTON_RETURNKEY_DEFAULT: u32 = 1
+const SDL_MESSAGEBOX_BUTTON_ESCAPEKEY_DEFAULT: u32 = 2
+const SDL_PROP_PROCESS_CREATE_ARGS_POINTER: cstr = "SDL.process.create.args"
+const SDL_PROP_PROCESS_CREATE_ENVIRONMENT_POINTER: cstr = "SDL.process.create.environment"
+const SDL_PROP_PROCESS_CREATE_WORKING_DIRECTORY_STRING: cstr = "SDL.process.create.working_directory"
+const SDL_PROP_PROCESS_CREATE_STDIN_NUMBER: cstr = "SDL.process.create.stdin_option"
+const SDL_PROP_PROCESS_CREATE_STDIN_POINTER: cstr = "SDL.process.create.stdin_source"
+const SDL_PROP_PROCESS_CREATE_STDOUT_NUMBER: cstr = "SDL.process.create.stdout_option"
+const SDL_PROP_PROCESS_CREATE_STDOUT_POINTER: cstr = "SDL.process.create.stdout_source"
+const SDL_PROP_PROCESS_CREATE_STDERR_NUMBER: cstr = "SDL.process.create.stderr_option"
+const SDL_PROP_PROCESS_CREATE_STDERR_POINTER: cstr = "SDL.process.create.stderr_source"
+const SDL_PROP_PROCESS_CREATE_STDERR_TO_STDOUT_BOOLEAN: cstr = "SDL.process.create.stderr_to_stdout"
+const SDL_PROP_PROCESS_CREATE_BACKGROUND_BOOLEAN: cstr = "SDL.process.create.background"
+const SDL_PROP_PROCESS_CREATE_CMDLINE_STRING: cstr = "SDL.process.create.cmdline"
+const SDL_PROP_PROCESS_PID_NUMBER: cstr = "SDL.process.pid"
+const SDL_PROP_PROCESS_STDIN_POINTER: cstr = "SDL.process.stdin"
+const SDL_PROP_PROCESS_STDOUT_POINTER: cstr = "SDL.process.stdout"
+const SDL_PROP_PROCESS_STDERR_POINTER: cstr = "SDL.process.stderr"
+const SDL_PROP_PROCESS_BACKGROUND_BOOLEAN: cstr = "SDL.process.background"
+const SDL_SOFTWARE_RENDERER: cstr = "software"
+const SDL_GPU_RENDERER: cstr = "gpu"
+const SDL_PROP_RENDERER_CREATE_NAME_STRING: cstr = "SDL.renderer.create.name"
+const SDL_PROP_RENDERER_CREATE_WINDOW_POINTER: cstr = "SDL.renderer.create.window"
+const SDL_PROP_RENDERER_CREATE_SURFACE_POINTER: cstr = "SDL.renderer.create.surface"
+const SDL_PROP_RENDERER_CREATE_OUTPUT_COLORSPACE_NUMBER: cstr = "SDL.renderer.create.output_colorspace"
+const SDL_PROP_RENDERER_CREATE_PRESENT_VSYNC_NUMBER: cstr = "SDL.renderer.create.present_vsync"
+const SDL_PROP_RENDERER_CREATE_GPU_DEVICE_POINTER: cstr = "SDL.renderer.create.gpu.device"
+const SDL_PROP_RENDERER_CREATE_GPU_SHADERS_SPIRV_BOOLEAN: cstr = "SDL.renderer.create.gpu.shaders_spirv"
+const SDL_PROP_RENDERER_CREATE_GPU_SHADERS_DXIL_BOOLEAN: cstr = "SDL.renderer.create.gpu.shaders_dxil"
+const SDL_PROP_RENDERER_CREATE_GPU_SHADERS_MSL_BOOLEAN: cstr = "SDL.renderer.create.gpu.shaders_msl"
+const SDL_PROP_RENDERER_CREATE_VULKAN_INSTANCE_POINTER: cstr = "SDL.renderer.create.vulkan.instance"
+const SDL_PROP_RENDERER_CREATE_VULKAN_SURFACE_NUMBER: cstr = "SDL.renderer.create.vulkan.surface"
+const SDL_PROP_RENDERER_CREATE_VULKAN_PHYSICAL_DEVICE_POINTER: cstr = "SDL.renderer.create.vulkan.physical_device"
+const SDL_PROP_RENDERER_CREATE_VULKAN_DEVICE_POINTER: cstr = "SDL.renderer.create.vulkan.device"
+const SDL_PROP_RENDERER_CREATE_VULKAN_GRAPHICS_QUEUE_FAMILY_INDEX_NUMBER: cstr = "SDL.renderer.create.vulkan.graphics_queue_family_index"
+const SDL_PROP_RENDERER_CREATE_VULKAN_PRESENT_QUEUE_FAMILY_INDEX_NUMBER: cstr = "SDL.renderer.create.vulkan.present_queue_family_index"
+const SDL_PROP_RENDERER_NAME_STRING: cstr = "SDL.renderer.name"
+const SDL_PROP_RENDERER_WINDOW_POINTER: cstr = "SDL.renderer.window"
+const SDL_PROP_RENDERER_SURFACE_POINTER: cstr = "SDL.renderer.surface"
+const SDL_PROP_RENDERER_VSYNC_NUMBER: cstr = "SDL.renderer.vsync"
+const SDL_PROP_RENDERER_MAX_TEXTURE_SIZE_NUMBER: cstr = "SDL.renderer.max_texture_size"
+const SDL_PROP_RENDERER_TEXTURE_FORMATS_POINTER: cstr = "SDL.renderer.texture_formats"
+const SDL_PROP_RENDERER_TEXTURE_WRAPPING_BOOLEAN: cstr = "SDL.renderer.texture_wrapping"
+const SDL_PROP_RENDERER_OUTPUT_COLORSPACE_NUMBER: cstr = "SDL.renderer.output_colorspace"
+const SDL_PROP_RENDERER_HDR_ENABLED_BOOLEAN: cstr = "SDL.renderer.HDR_enabled"
+const SDL_PROP_RENDERER_SDR_WHITE_POINT_FLOAT: cstr = "SDL.renderer.SDR_white_point"
+const SDL_PROP_RENDERER_HDR_HEADROOM_FLOAT: cstr = "SDL.renderer.HDR_headroom"
+const SDL_PROP_RENDERER_D3D9_DEVICE_POINTER: cstr = "SDL.renderer.d3d9.device"
+const SDL_PROP_RENDERER_D3D11_DEVICE_POINTER: cstr = "SDL.renderer.d3d11.device"
+const SDL_PROP_RENDERER_D3D11_SWAPCHAIN_POINTER: cstr = "SDL.renderer.d3d11.swap_chain"
+const SDL_PROP_RENDERER_D3D12_DEVICE_POINTER: cstr = "SDL.renderer.d3d12.device"
+const SDL_PROP_RENDERER_D3D12_SWAPCHAIN_POINTER: cstr = "SDL.renderer.d3d12.swap_chain"
+const SDL_PROP_RENDERER_D3D12_COMMAND_QUEUE_POINTER: cstr = "SDL.renderer.d3d12.command_queue"
+const SDL_PROP_RENDERER_VULKAN_INSTANCE_POINTER: cstr = "SDL.renderer.vulkan.instance"
+const SDL_PROP_RENDERER_VULKAN_SURFACE_NUMBER: cstr = "SDL.renderer.vulkan.surface"
+const SDL_PROP_RENDERER_VULKAN_PHYSICAL_DEVICE_POINTER: cstr = "SDL.renderer.vulkan.physical_device"
+const SDL_PROP_RENDERER_VULKAN_DEVICE_POINTER: cstr = "SDL.renderer.vulkan.device"
+const SDL_PROP_RENDERER_VULKAN_GRAPHICS_QUEUE_FAMILY_INDEX_NUMBER: cstr = "SDL.renderer.vulkan.graphics_queue_family_index"
+const SDL_PROP_RENDERER_VULKAN_PRESENT_QUEUE_FAMILY_INDEX_NUMBER: cstr = "SDL.renderer.vulkan.present_queue_family_index"
+const SDL_PROP_RENDERER_VULKAN_SWAPCHAIN_IMAGE_COUNT_NUMBER: cstr = "SDL.renderer.vulkan.swapchain_image_count"
+const SDL_PROP_RENDERER_GPU_DEVICE_POINTER: cstr = "SDL.renderer.gpu.device"
+const SDL_PROP_TEXTURE_CREATE_COLORSPACE_NUMBER: cstr = "SDL.texture.create.colorspace"
+const SDL_PROP_TEXTURE_CREATE_FORMAT_NUMBER: cstr = "SDL.texture.create.format"
+const SDL_PROP_TEXTURE_CREATE_ACCESS_NUMBER: cstr = "SDL.texture.create.access"
+const SDL_PROP_TEXTURE_CREATE_WIDTH_NUMBER: cstr = "SDL.texture.create.width"
+const SDL_PROP_TEXTURE_CREATE_HEIGHT_NUMBER: cstr = "SDL.texture.create.height"
+const SDL_PROP_TEXTURE_CREATE_PALETTE_POINTER: cstr = "SDL.texture.create.palette"
+const SDL_PROP_TEXTURE_CREATE_SDR_WHITE_POINT_FLOAT: cstr = "SDL.texture.create.SDR_white_point"
+const SDL_PROP_TEXTURE_CREATE_HDR_HEADROOM_FLOAT: cstr = "SDL.texture.create.HDR_headroom"
+const SDL_PROP_TEXTURE_CREATE_D3D11_TEXTURE_POINTER: cstr = "SDL.texture.create.d3d11.texture"
+const SDL_PROP_TEXTURE_CREATE_D3D11_TEXTURE_U_POINTER: cstr = "SDL.texture.create.d3d11.texture_u"
+const SDL_PROP_TEXTURE_CREATE_D3D11_TEXTURE_V_POINTER: cstr = "SDL.texture.create.d3d11.texture_v"
+const SDL_PROP_TEXTURE_CREATE_D3D12_TEXTURE_POINTER: cstr = "SDL.texture.create.d3d12.texture"
+const SDL_PROP_TEXTURE_CREATE_D3D12_TEXTURE_U_POINTER: cstr = "SDL.texture.create.d3d12.texture_u"
+const SDL_PROP_TEXTURE_CREATE_D3D12_TEXTURE_V_POINTER: cstr = "SDL.texture.create.d3d12.texture_v"
+const SDL_PROP_TEXTURE_CREATE_METAL_PIXELBUFFER_POINTER: cstr = "SDL.texture.create.metal.pixelbuffer"
+const SDL_PROP_TEXTURE_CREATE_OPENGL_TEXTURE_NUMBER: cstr = "SDL.texture.create.opengl.texture"
+const SDL_PROP_TEXTURE_CREATE_OPENGL_TEXTURE_UV_NUMBER: cstr = "SDL.texture.create.opengl.texture_uv"
+const SDL_PROP_TEXTURE_CREATE_OPENGL_TEXTURE_U_NUMBER: cstr = "SDL.texture.create.opengl.texture_u"
+const SDL_PROP_TEXTURE_CREATE_OPENGL_TEXTURE_V_NUMBER: cstr = "SDL.texture.create.opengl.texture_v"
+const SDL_PROP_TEXTURE_CREATE_OPENGLES2_TEXTURE_NUMBER: cstr = "SDL.texture.create.opengles2.texture"
+const SDL_PROP_TEXTURE_CREATE_OPENGLES2_TEXTURE_UV_NUMBER: cstr = "SDL.texture.create.opengles2.texture_uv"
+const SDL_PROP_TEXTURE_CREATE_OPENGLES2_TEXTURE_U_NUMBER: cstr = "SDL.texture.create.opengles2.texture_u"
+const SDL_PROP_TEXTURE_CREATE_OPENGLES2_TEXTURE_V_NUMBER: cstr = "SDL.texture.create.opengles2.texture_v"
+const SDL_PROP_TEXTURE_CREATE_VULKAN_TEXTURE_NUMBER: cstr = "SDL.texture.create.vulkan.texture"
+const SDL_PROP_TEXTURE_CREATE_VULKAN_LAYOUT_NUMBER: cstr = "SDL.texture.create.vulkan.layout"
+const SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_POINTER: cstr = "SDL.texture.create.gpu.texture"
+const SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_UV_POINTER: cstr = "SDL.texture.create.gpu.texture_uv"
+const SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_U_POINTER: cstr = "SDL.texture.create.gpu.texture_u"
+const SDL_PROP_TEXTURE_CREATE_GPU_TEXTURE_V_POINTER: cstr = "SDL.texture.create.gpu.texture_v"
+const SDL_PROP_TEXTURE_COLORSPACE_NUMBER: cstr = "SDL.texture.colorspace"
+const SDL_PROP_TEXTURE_FORMAT_NUMBER: cstr = "SDL.texture.format"
+const SDL_PROP_TEXTURE_ACCESS_NUMBER: cstr = "SDL.texture.access"
+const SDL_PROP_TEXTURE_WIDTH_NUMBER: cstr = "SDL.texture.width"
+const SDL_PROP_TEXTURE_HEIGHT_NUMBER: cstr = "SDL.texture.height"
+const SDL_PROP_TEXTURE_SDR_WHITE_POINT_FLOAT: cstr = "SDL.texture.SDR_white_point"
+const SDL_PROP_TEXTURE_HDR_HEADROOM_FLOAT: cstr = "SDL.texture.HDR_headroom"
+const SDL_PROP_TEXTURE_D3D11_TEXTURE_POINTER: cstr = "SDL.texture.d3d11.texture"
+const SDL_PROP_TEXTURE_D3D11_TEXTURE_U_POINTER: cstr = "SDL.texture.d3d11.texture_u"
+const SDL_PROP_TEXTURE_D3D11_TEXTURE_V_POINTER: cstr = "SDL.texture.d3d11.texture_v"
+const SDL_PROP_TEXTURE_D3D12_TEXTURE_POINTER: cstr = "SDL.texture.d3d12.texture"
+const SDL_PROP_TEXTURE_D3D12_TEXTURE_U_POINTER: cstr = "SDL.texture.d3d12.texture_u"
+const SDL_PROP_TEXTURE_D3D12_TEXTURE_V_POINTER: cstr = "SDL.texture.d3d12.texture_v"
+const SDL_PROP_TEXTURE_OPENGL_TEXTURE_NUMBER: cstr = "SDL.texture.opengl.texture"
+const SDL_PROP_TEXTURE_OPENGL_TEXTURE_UV_NUMBER: cstr = "SDL.texture.opengl.texture_uv"
+const SDL_PROP_TEXTURE_OPENGL_TEXTURE_U_NUMBER: cstr = "SDL.texture.opengl.texture_u"
+const SDL_PROP_TEXTURE_OPENGL_TEXTURE_V_NUMBER: cstr = "SDL.texture.opengl.texture_v"
+const SDL_PROP_TEXTURE_OPENGL_TEXTURE_TARGET_NUMBER: cstr = "SDL.texture.opengl.target"
+const SDL_PROP_TEXTURE_OPENGL_TEX_W_FLOAT: cstr = "SDL.texture.opengl.tex_w"
+const SDL_PROP_TEXTURE_OPENGL_TEX_H_FLOAT: cstr = "SDL.texture.opengl.tex_h"
+const SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_NUMBER: cstr = "SDL.texture.opengles2.texture"
+const SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_UV_NUMBER: cstr = "SDL.texture.opengles2.texture_uv"
+const SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_U_NUMBER: cstr = "SDL.texture.opengles2.texture_u"
+const SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_V_NUMBER: cstr = "SDL.texture.opengles2.texture_v"
+const SDL_PROP_TEXTURE_OPENGLES2_TEXTURE_TARGET_NUMBER: cstr = "SDL.texture.opengles2.target"
+const SDL_PROP_TEXTURE_VULKAN_TEXTURE_NUMBER: cstr = "SDL.texture.vulkan.texture"
+const SDL_PROP_TEXTURE_GPU_TEXTURE_POINTER: cstr = "SDL.texture.gpu.texture"
+const SDL_PROP_TEXTURE_GPU_TEXTURE_UV_POINTER: cstr = "SDL.texture.gpu.texture_uv"
+const SDL_PROP_TEXTURE_GPU_TEXTURE_U_POINTER: cstr = "SDL.texture.gpu.texture_u"
+const SDL_PROP_TEXTURE_GPU_TEXTURE_V_POINTER: cstr = "SDL.texture.gpu.texture_v"
+const SDL_RENDERER_VSYNC_DISABLED: i32 = 0
+const SDL_RENDERER_VSYNC_ADAPTIVE: i32 = -1
+const SDL_DEBUG_TEXT_FONT_CHARACTER_SIZE: i32 = 8
+const SDL_MS_PER_SECOND: i32 = 1000
+const SDL_US_PER_SECOND: i32 = 1000000
+const SDL_NS_PER_SECOND: i64 = 1000000000
+const SDL_NS_PER_MS: i32 = 1000000
+const SDL_NS_PER_US: i32 = 1000
+const SDL_TRAYENTRY_BUTTON: u32 = 1
+const SDL_TRAYENTRY_CHECKBOX: u32 = 2
+const SDL_TRAYENTRY_SUBMENU: u32 = 4
+const SDL_TRAYENTRY_DISABLED: u32 = 2147483648
+const SDL_TRAYENTRY_CHECKED: u32 = 1073741824
+const SDL_MAJOR_VERSION: i32 = 3
+const SDL_MINOR_VERSION: i32 = 4
+const SDL_MICRO_VERSION: i32 = 22
+type SDLDUMMYENUM = distinct i32
+impl SDLDUMMYENUM {
+    const Value: SDLDUMMYENUM = 0
+}
+type SDLAssertState = distinct i32
+impl SDLAssertState {
+    const Retry: SDLAssertState = 0
+    const Break: SDLAssertState = 1
+    const Abort: SDLAssertState = 2
+    const Ignore: SDLAssertState = 3
+    const AlwaysIgnore: SDLAssertState = 4
+}
+type SDLAsyncIOTaskType = distinct i32
+impl SDLAsyncIOTaskType {
+    const Read: SDLAsyncIOTaskType = 0
+    const Write: SDLAsyncIOTaskType = 1
+    const Close: SDLAsyncIOTaskType = 2
+}
+type SDLAsyncIOResult = distinct i32
+impl SDLAsyncIOResult {
+    const Complete: SDLAsyncIOResult = 0
+    const Failure: SDLAsyncIOResult = 1
+    const Canceled: SDLAsyncIOResult = 2
+}
+type SDLPropertyType = distinct i32
+impl SDLPropertyType {
+    const Invalid: SDLPropertyType = 0
+    const Pointer: SDLPropertyType = 1
+    const String: SDLPropertyType = 2
+    const Number: SDLPropertyType = 3
+    const Float: SDLPropertyType = 4
+    const Boolean: SDLPropertyType = 5
+}
+type SDLThreadPriority = distinct i32
+impl SDLThreadPriority {
+    const Low: SDLThreadPriority = 0
+    const Normal: SDLThreadPriority = 1
+    const High: SDLThreadPriority = 2
+    const TimeCritical: SDLThreadPriority = 3
+}
+type SDLThreadState = distinct i32
+impl SDLThreadState {
+    const Unknown: SDLThreadState = 0
+    const Alive: SDLThreadState = 1
+    const Detached: SDLThreadState = 2
+    const Complete: SDLThreadState = 3
+}
+type SDLInitStatus = distinct i32
+impl SDLInitStatus {
+    const Uninitialized: SDLInitStatus = 0
+    const Initializing: SDLInitStatus = 1
+    const Initialized: SDLInitStatus = 2
+    const Uninitializing: SDLInitStatus = 3
+}
+type SDLIOStatus = distinct i32
+impl SDLIOStatus {
+    const Ready: SDLIOStatus = 0
+    const Error: SDLIOStatus = 1
+    const Eof: SDLIOStatus = 2
+    const NotReady: SDLIOStatus = 3
+    const Readonly: SDLIOStatus = 4
+    const Writeonly: SDLIOStatus = 5
+}
+type SDLIOWhence = distinct i32
+impl SDLIOWhence {
+    const Set: SDLIOWhence = 0
+    const Cur: SDLIOWhence = 1
+    const End: SDLIOWhence = 2
+}
+type SDLAudioFormat = distinct i32
+impl SDLAudioFormat {
+    const Unknown: SDLAudioFormat = 0
+    const U8: SDLAudioFormat = 8
+    const S8: SDLAudioFormat = 32776
+    const S16le: SDLAudioFormat = 32784
+    const S16be: SDLAudioFormat = 36880
+    const S32le: SDLAudioFormat = 32800
+    const S32be: SDLAudioFormat = 36896
+    const F32le: SDLAudioFormat = 33056
+    const F32be: SDLAudioFormat = 37152
+    const S16: SDLAudioFormat = 32784
+    const S32: SDLAudioFormat = 32800
+    const F32: SDLAudioFormat = 33056
+}
+type SDLBlendOperation = distinct i32
+impl SDLBlendOperation {
+    const Add: SDLBlendOperation = 1
+    const Subtract: SDLBlendOperation = 2
+    const RevSubtract: SDLBlendOperation = 3
+    const Minimum: SDLBlendOperation = 4
+    const Maximum: SDLBlendOperation = 5
+}
+type SDLBlendFactor = distinct i32
+impl SDLBlendFactor {
+    const Zero: SDLBlendFactor = 1
+    const One: SDLBlendFactor = 2
+    const SrcColor: SDLBlendFactor = 3
+    const OneMinusSrcColor: SDLBlendFactor = 4
+    const SrcAlpha: SDLBlendFactor = 5
+    const OneMinusSrcAlpha: SDLBlendFactor = 6
+    const DstColor: SDLBlendFactor = 7
+    const OneMinusDstColor: SDLBlendFactor = 8
+    const DstAlpha: SDLBlendFactor = 9
+    const OneMinusDstAlpha: SDLBlendFactor = 10
+}
+type SDLPixelType = distinct i32
+impl SDLPixelType {
+    const Unknown: SDLPixelType = 0
+    const Index1: SDLPixelType = 1
+    const Index4: SDLPixelType = 2
+    const Index8: SDLPixelType = 3
+    const Packed8: SDLPixelType = 4
+    const Packed16: SDLPixelType = 5
+    const Packed32: SDLPixelType = 6
+    const Arrayu8: SDLPixelType = 7
+    const Arrayu16: SDLPixelType = 8
+    const Arrayu32: SDLPixelType = 9
+    const Arrayf16: SDLPixelType = 10
+    const Arrayf32: SDLPixelType = 11
+    const Index2: SDLPixelType = 12
+}
+type SDLBitmapOrder = distinct i32
+impl SDLBitmapOrder {
+    const None: SDLBitmapOrder = 0
+    const _4321: SDLBitmapOrder = 1
+    const _1234: SDLBitmapOrder = 2
+}
+type SDLPackedOrder = distinct i32
+impl SDLPackedOrder {
+    const None: SDLPackedOrder = 0
+    const Xrgb: SDLPackedOrder = 1
+    const Rgbx: SDLPackedOrder = 2
+    const Argb: SDLPackedOrder = 3
+    const Rgba: SDLPackedOrder = 4
+    const Xbgr: SDLPackedOrder = 5
+    const Bgrx: SDLPackedOrder = 6
+    const Abgr: SDLPackedOrder = 7
+    const Bgra: SDLPackedOrder = 8
+}
+type SDLArrayOrder = distinct i32
+impl SDLArrayOrder {
+    const None: SDLArrayOrder = 0
+    const Rgb: SDLArrayOrder = 1
+    const Rgba: SDLArrayOrder = 2
+    const Argb: SDLArrayOrder = 3
+    const Bgr: SDLArrayOrder = 4
+    const Bgra: SDLArrayOrder = 5
+    const Abgr: SDLArrayOrder = 6
+}
+type SDLPackedLayout = distinct i32
+impl SDLPackedLayout {
+    const None: SDLPackedLayout = 0
+    const _332: SDLPackedLayout = 1
+    const _4444: SDLPackedLayout = 2
+    const _1555: SDLPackedLayout = 3
+    const _5551: SDLPackedLayout = 4
+    const _565: SDLPackedLayout = 5
+    const _8888: SDLPackedLayout = 6
+    const _2101010: SDLPackedLayout = 7
+    const _1010102: SDLPackedLayout = 8
+}
+type SDLPixelFormat = distinct i32
+impl SDLPixelFormat {
+    const Unknown: SDLPixelFormat = 0
+    const Index1lsb: SDLPixelFormat = 286261504
+    const Index1msb: SDLPixelFormat = 287310080
+    const Index2lsb: SDLPixelFormat = 470811136
+    const Index2msb: SDLPixelFormat = 471859712
+    const Index4lsb: SDLPixelFormat = 303039488
+    const Index4msb: SDLPixelFormat = 304088064
+    const Index8: SDLPixelFormat = 318769153
+    const Rgb332: SDLPixelFormat = 336660481
+    const Xrgb4444: SDLPixelFormat = 353504258
+    const Xbgr4444: SDLPixelFormat = 357698562
+    const Xrgb1555: SDLPixelFormat = 353570562
+    const Xbgr1555: SDLPixelFormat = 357764866
+    const Argb4444: SDLPixelFormat = 355602434
+    const Rgba4444: SDLPixelFormat = 356651010
+    const Abgr4444: SDLPixelFormat = 359796738
+    const Bgra4444: SDLPixelFormat = 360845314
+    const Argb1555: SDLPixelFormat = 355667970
+    const Rgba5551: SDLPixelFormat = 356782082
+    const Abgr1555: SDLPixelFormat = 359862274
+    const Bgra5551: SDLPixelFormat = 360976386
+    const Rgb565: SDLPixelFormat = 353701890
+    const Bgr565: SDLPixelFormat = 357896194
+    const Rgb24: SDLPixelFormat = 386930691
+    const Bgr24: SDLPixelFormat = 390076419
+    const Xrgb8888: SDLPixelFormat = 370546692
+    const Rgbx8888: SDLPixelFormat = 371595268
+    const Xbgr8888: SDLPixelFormat = 374740996
+    const Bgrx8888: SDLPixelFormat = 375789572
+    const Argb8888: SDLPixelFormat = 372645892
+    const Rgba8888: SDLPixelFormat = 373694468
+    const Abgr8888: SDLPixelFormat = 376840196
+    const Bgra8888: SDLPixelFormat = 377888772
+    const Xrgb2101010: SDLPixelFormat = 370614276
+    const Xbgr2101010: SDLPixelFormat = 374808580
+    const Argb2101010: SDLPixelFormat = 372711428
+    const Abgr2101010: SDLPixelFormat = 376905732
+    const Rgb48: SDLPixelFormat = 403714054
+    const Bgr48: SDLPixelFormat = 406859782
+    const Rgba64: SDLPixelFormat = 404766728
+    const Argb64: SDLPixelFormat = 405815304
+    const Bgra64: SDLPixelFormat = 407912456
+    const Abgr64: SDLPixelFormat = 408961032
+    const Rgb48Float: SDLPixelFormat = 437268486
+    const Bgr48Float: SDLPixelFormat = 440414214
+    const Rgba64Float: SDLPixelFormat = 438321160
+    const Argb64Float: SDLPixelFormat = 439369736
+    const Bgra64Float: SDLPixelFormat = 441466888
+    const Abgr64Float: SDLPixelFormat = 442515464
+    const Rgb96Float: SDLPixelFormat = 454057996
+    const Bgr96Float: SDLPixelFormat = 457203724
+    const Rgba128Float: SDLPixelFormat = 455114768
+    const Argb128Float: SDLPixelFormat = 456163344
+    const Bgra128Float: SDLPixelFormat = 458260496
+    const Abgr128Float: SDLPixelFormat = 459309072
+    const Yv12: SDLPixelFormat = 842094169
+    const Iyuv: SDLPixelFormat = 1448433993
+    const Yuy2: SDLPixelFormat = 844715353
+    const Uyvy: SDLPixelFormat = 1498831189
+    const Yvyu: SDLPixelFormat = 1431918169
+    const Nv12: SDLPixelFormat = 842094158
+    const Nv21: SDLPixelFormat = 825382478
+    const P010: SDLPixelFormat = 808530000
+    const ExternalOes: SDLPixelFormat = 542328143
+    const Mjpg: SDLPixelFormat = 1196444237
+    const Rgba32: SDLPixelFormat = 376840196
+    const Argb32: SDLPixelFormat = 377888772
+    const Bgra32: SDLPixelFormat = 372645892
+    const Abgr32: SDLPixelFormat = 373694468
+    const Rgbx32: SDLPixelFormat = 374740996
+    const Xrgb32: SDLPixelFormat = 375789572
+    const Bgrx32: SDLPixelFormat = 370546692
+    const Xbgr32: SDLPixelFormat = 371595268
+}
+type SDLColorType = distinct i32
+impl SDLColorType {
+    const Unknown: SDLColorType = 0
+    const Rgb: SDLColorType = 1
+    const Ycbcr: SDLColorType = 2
+}
+type SDLColorRange = distinct i32
+impl SDLColorRange {
+    const Unknown: SDLColorRange = 0
+    const Limited: SDLColorRange = 1
+    const Full: SDLColorRange = 2
+}
+type SDLColorPrimaries = distinct i32
+impl SDLColorPrimaries {
+    const Unknown: SDLColorPrimaries = 0
+    const Bt709: SDLColorPrimaries = 1
+    const Unspecified: SDLColorPrimaries = 2
+    const Bt470m: SDLColorPrimaries = 4
+    const Bt470bg: SDLColorPrimaries = 5
+    const Bt601: SDLColorPrimaries = 6
+    const Smpte240: SDLColorPrimaries = 7
+    const GenericFilm: SDLColorPrimaries = 8
+    const Bt2020: SDLColorPrimaries = 9
+    const Xyz: SDLColorPrimaries = 10
+    const Smpte431: SDLColorPrimaries = 11
+    const Smpte432: SDLColorPrimaries = 12
+    const Ebu3213: SDLColorPrimaries = 22
+    const Custom: SDLColorPrimaries = 31
+}
+type SDLTransferCharacteristics = distinct i32
+impl SDLTransferCharacteristics {
+    const Unknown: SDLTransferCharacteristics = 0
+    const Bt709: SDLTransferCharacteristics = 1
+    const Unspecified: SDLTransferCharacteristics = 2
+    const Gamma22: SDLTransferCharacteristics = 4
+    const Gamma28: SDLTransferCharacteristics = 5
+    const Bt601: SDLTransferCharacteristics = 6
+    const Smpte240: SDLTransferCharacteristics = 7
+    const Linear: SDLTransferCharacteristics = 8
+    const Log100: SDLTransferCharacteristics = 9
+    const Log100Sqrt10: SDLTransferCharacteristics = 10
+    const Iec61966: SDLTransferCharacteristics = 11
+    const Bt1361: SDLTransferCharacteristics = 12
+    const Srgb: SDLTransferCharacteristics = 13
+    const Bt202010bit: SDLTransferCharacteristics = 14
+    const Bt202012bit: SDLTransferCharacteristics = 15
+    const Pq: SDLTransferCharacteristics = 16
+    const Smpte428: SDLTransferCharacteristics = 17
+    const Hlg: SDLTransferCharacteristics = 18
+    const Custom: SDLTransferCharacteristics = 31
+}
+type SDLMatrixCoefficients = distinct i32
+impl SDLMatrixCoefficients {
+    const Identity: SDLMatrixCoefficients = 0
+    const Bt709: SDLMatrixCoefficients = 1
+    const Unspecified: SDLMatrixCoefficients = 2
+    const Fcc: SDLMatrixCoefficients = 4
+    const Bt470bg: SDLMatrixCoefficients = 5
+    const Bt601: SDLMatrixCoefficients = 6
+    const Smpte240: SDLMatrixCoefficients = 7
+    const Ycgco: SDLMatrixCoefficients = 8
+    const Bt2020Ncl: SDLMatrixCoefficients = 9
+    const Bt2020Cl: SDLMatrixCoefficients = 10
+    const Smpte2085: SDLMatrixCoefficients = 11
+    const ChromaDerivedNcl: SDLMatrixCoefficients = 12
+    const ChromaDerivedCl: SDLMatrixCoefficients = 13
+    const Ictcp: SDLMatrixCoefficients = 14
+    const Custom: SDLMatrixCoefficients = 31
+}
+type SDLChromaLocation = distinct i32
+impl SDLChromaLocation {
+    const None: SDLChromaLocation = 0
+    const Left: SDLChromaLocation = 1
+    const Center: SDLChromaLocation = 2
+    const Topleft: SDLChromaLocation = 3
+}
+type SDLColorspace = distinct i32
+impl SDLColorspace {
+    const Unknown: SDLColorspace = 0
+    const Srgb: SDLColorspace = 301991328
+    const SrgbLinear: SDLColorspace = 301991168
+    const Hdr10: SDLColorspace = 301999616
+    const Jpeg: SDLColorspace = 570426566
+    const Bt601Limited: SDLColorspace = 554703046
+    const Bt601Full: SDLColorspace = 571480262
+    const Bt709Limited: SDLColorspace = 554697761
+    const Bt709Full: SDLColorspace = 571474977
+    const Bt2020Limited: SDLColorspace = 554706441
+    const Bt2020Full: SDLColorspace = 571483657
+    const RgbDefault: SDLColorspace = 301991328
+    const YuvDefault: SDLColorspace = 554703046
+}
+type SDLScaleMode = distinct i32
+impl SDLScaleMode {
+    const Invalid: SDLScaleMode = -1
+    const Nearest: SDLScaleMode = 0
+    const Linear: SDLScaleMode = 1
+    const Pixelart: SDLScaleMode = 2
+}
+type SDLFlipMode = distinct i32
+impl SDLFlipMode {
+    const None: SDLFlipMode = 0
+    const Horizontal: SDLFlipMode = 1
+    const Vertical: SDLFlipMode = 2
+    const HorizontalAndVertical: SDLFlipMode = 3
+}
+type SDLCameraPosition = distinct i32
+impl SDLCameraPosition {
+    const Unknown: SDLCameraPosition = 0
+    const FrontFacing: SDLCameraPosition = 1
+    const BackFacing: SDLCameraPosition = 2
+}
+type SDLCameraPermissionState = distinct i32
+impl SDLCameraPermissionState {
+    const Denied: SDLCameraPermissionState = -1
+    const Pending: SDLCameraPermissionState = 0
+    const Approved: SDLCameraPermissionState = 1
+}
+type SDLSystemTheme = distinct i32
+impl SDLSystemTheme {
+    const Unknown: SDLSystemTheme = 0
+    const Light: SDLSystemTheme = 1
+    const Dark: SDLSystemTheme = 2
+}
+type SDLDisplayOrientation = distinct i32
+impl SDLDisplayOrientation {
+    const Unknown: SDLDisplayOrientation = 0
+    const Landscape: SDLDisplayOrientation = 1
+    const LandscapeFlipped: SDLDisplayOrientation = 2
+    const Portrait: SDLDisplayOrientation = 3
+    const PortraitFlipped: SDLDisplayOrientation = 4
+}
+type SDLFlashOperation = distinct i32
+impl SDLFlashOperation {
+    const Cancel: SDLFlashOperation = 0
+    const Briefly: SDLFlashOperation = 1
+    const UntilFocused: SDLFlashOperation = 2
+}
+type SDLProgressState = distinct i32
+impl SDLProgressState {
+    const Invalid: SDLProgressState = -1
+    const None: SDLProgressState = 0
+    const Indeterminate: SDLProgressState = 1
+    const Normal: SDLProgressState = 2
+    const Paused: SDLProgressState = 3
+    const Error: SDLProgressState = 4
+}
+type SDLGLAttr = distinct i32
+impl SDLGLAttr {
+    const RedSize: SDLGLAttr = 0
+    const GreenSize: SDLGLAttr = 1
+    const BlueSize: SDLGLAttr = 2
+    const AlphaSize: SDLGLAttr = 3
+    const BufferSize: SDLGLAttr = 4
+    const Doublebuffer: SDLGLAttr = 5
+    const DepthSize: SDLGLAttr = 6
+    const StencilSize: SDLGLAttr = 7
+    const AccumRedSize: SDLGLAttr = 8
+    const AccumGreenSize: SDLGLAttr = 9
+    const AccumBlueSize: SDLGLAttr = 10
+    const AccumAlphaSize: SDLGLAttr = 11
+    const Stereo: SDLGLAttr = 12
+    const Multisamplebuffers: SDLGLAttr = 13
+    const Multisamplesamples: SDLGLAttr = 14
+    const AcceleratedVisual: SDLGLAttr = 15
+    const RetainedBacking: SDLGLAttr = 16
+    const ContextMajorVersion: SDLGLAttr = 17
+    const ContextMinorVersion: SDLGLAttr = 18
+    const ContextFlags: SDLGLAttr = 19
+    const ContextProfileMask: SDLGLAttr = 20
+    const ShareWithCurrentContext: SDLGLAttr = 21
+    const FramebufferSrgbCapable: SDLGLAttr = 22
+    const ContextReleaseBehavior: SDLGLAttr = 23
+    const ContextResetNotification: SDLGLAttr = 24
+    const ContextNoError: SDLGLAttr = 25
+    const Floatbuffers: SDLGLAttr = 26
+    const EglPlatform: SDLGLAttr = 27
+}
+type SDLHitTestResult = distinct i32
+impl SDLHitTestResult {
+    const Normal: SDLHitTestResult = 0
+    const Draggable: SDLHitTestResult = 1
+    const ResizeTopleft: SDLHitTestResult = 2
+    const ResizeTop: SDLHitTestResult = 3
+    const ResizeTopright: SDLHitTestResult = 4
+    const ResizeRight: SDLHitTestResult = 5
+    const ResizeBottomright: SDLHitTestResult = 6
+    const ResizeBottom: SDLHitTestResult = 7
+    const ResizeBottomleft: SDLHitTestResult = 8
+    const ResizeLeft: SDLHitTestResult = 9
+}
+type SDLFileDialogType = distinct i32
+impl SDLFileDialogType {
+    const Openfile: SDLFileDialogType = 0
+    const Savefile: SDLFileDialogType = 1
+    const Openfolder: SDLFileDialogType = 2
+}
+type SDLPowerState = distinct i32
+impl SDLPowerState {
+    const Error: SDLPowerState = -1
+    const Unknown: SDLPowerState = 0
+    const OnBattery: SDLPowerState = 1
+    const NoBattery: SDLPowerState = 2
+    const Charging: SDLPowerState = 3
+    const Charged: SDLPowerState = 4
+}
+type SDLSensorType = distinct i32
+impl SDLSensorType {
+    const Invalid: SDLSensorType = -1
+    const Unknown: SDLSensorType = 0
+    const Accel: SDLSensorType = 1
+    const Gyro: SDLSensorType = 2
+    const AccelL: SDLSensorType = 3
+    const GyroL: SDLSensorType = 4
+    const AccelR: SDLSensorType = 5
+    const GyroR: SDLSensorType = 6
+    const Count: SDLSensorType = 7
+}
+type SDLJoystickType = distinct i32
+impl SDLJoystickType {
+    const Unknown: SDLJoystickType = 0
+    const Gamepad: SDLJoystickType = 1
+    const Wheel: SDLJoystickType = 2
+    const ArcadeStick: SDLJoystickType = 3
+    const FlightStick: SDLJoystickType = 4
+    const DancePad: SDLJoystickType = 5
+    const Guitar: SDLJoystickType = 6
+    const DrumKit: SDLJoystickType = 7
+    const ArcadePad: SDLJoystickType = 8
+    const Throttle: SDLJoystickType = 9
+    const Count: SDLJoystickType = 10
+}
+type SDLJoystickConnectionState = distinct i32
+impl SDLJoystickConnectionState {
+    const Invalid: SDLJoystickConnectionState = -1
+    const Unknown: SDLJoystickConnectionState = 0
+    const Wired: SDLJoystickConnectionState = 1
+    const Wireless: SDLJoystickConnectionState = 2
+}
+type SDLGamepadType = distinct i32
+impl SDLGamepadType {
+    const Unknown: SDLGamepadType = 0
+    const Standard: SDLGamepadType = 1
+    const Xbox360: SDLGamepadType = 2
+    const Xboxone: SDLGamepadType = 3
+    const Ps3: SDLGamepadType = 4
+    const Ps4: SDLGamepadType = 5
+    const Ps5: SDLGamepadType = 6
+    const NintendoSwitchPro: SDLGamepadType = 7
+    const NintendoSwitchJoyconLeft: SDLGamepadType = 8
+    const NintendoSwitchJoyconRight: SDLGamepadType = 9
+    const NintendoSwitchJoyconPair: SDLGamepadType = 10
+    const Gamecube: SDLGamepadType = 11
+    const Steam: SDLGamepadType = 12
+    const Count: SDLGamepadType = 13
+}
+type SDLGamepadButton = distinct i32
+impl SDLGamepadButton {
+    const Invalid: SDLGamepadButton = -1
+    const South: SDLGamepadButton = 0
+    const East: SDLGamepadButton = 1
+    const West: SDLGamepadButton = 2
+    const North: SDLGamepadButton = 3
+    const Back: SDLGamepadButton = 4
+    const Guide: SDLGamepadButton = 5
+    const Start: SDLGamepadButton = 6
+    const LeftStick: SDLGamepadButton = 7
+    const RightStick: SDLGamepadButton = 8
+    const LeftShoulder: SDLGamepadButton = 9
+    const RightShoulder: SDLGamepadButton = 10
+    const DpadUp: SDLGamepadButton = 11
+    const DpadDown: SDLGamepadButton = 12
+    const DpadLeft: SDLGamepadButton = 13
+    const DpadRight: SDLGamepadButton = 14
+    const Misc1: SDLGamepadButton = 15
+    const RightPaddle1: SDLGamepadButton = 16
+    const LeftPaddle1: SDLGamepadButton = 17
+    const RightPaddle2: SDLGamepadButton = 18
+    const LeftPaddle2: SDLGamepadButton = 19
+    const Touchpad: SDLGamepadButton = 20
+    const Misc2: SDLGamepadButton = 21
+    const Misc3: SDLGamepadButton = 22
+    const Misc4: SDLGamepadButton = 23
+    const Misc5: SDLGamepadButton = 24
+    const Misc6: SDLGamepadButton = 25
+    const Count: SDLGamepadButton = 26
+}
+type SDLGamepadButtonLabel = distinct i32
+impl SDLGamepadButtonLabel {
+    const Unknown: SDLGamepadButtonLabel = 0
+    const A: SDLGamepadButtonLabel = 1
+    const B: SDLGamepadButtonLabel = 2
+    const X: SDLGamepadButtonLabel = 3
+    const Y: SDLGamepadButtonLabel = 4
+    const Cross: SDLGamepadButtonLabel = 5
+    const Circle: SDLGamepadButtonLabel = 6
+    const Square: SDLGamepadButtonLabel = 7
+    const Triangle: SDLGamepadButtonLabel = 8
+}
+type SDLGamepadAxis = distinct i32
+impl SDLGamepadAxis {
+    const Invalid: SDLGamepadAxis = -1
+    const Leftx: SDLGamepadAxis = 0
+    const Lefty: SDLGamepadAxis = 1
+    const Rightx: SDLGamepadAxis = 2
+    const Righty: SDLGamepadAxis = 3
+    const LeftTrigger: SDLGamepadAxis = 4
+    const RightTrigger: SDLGamepadAxis = 5
+    const Count: SDLGamepadAxis = 6
+}
+type SDLGamepadBindingType = distinct i32
+impl SDLGamepadBindingType {
+    const None: SDLGamepadBindingType = 0
+    const Button: SDLGamepadBindingType = 1
+    const Axis: SDLGamepadBindingType = 2
+    const Hat: SDLGamepadBindingType = 3
+}
+type SDLScancode = distinct i32
+impl SDLScancode {
+    const Unknown: SDLScancode = 0
+    const A: SDLScancode = 4
+    const B: SDLScancode = 5
+    const C: SDLScancode = 6
+    const D: SDLScancode = 7
+    const E: SDLScancode = 8
+    const F: SDLScancode = 9
+    const G: SDLScancode = 10
+    const H: SDLScancode = 11
+    const I: SDLScancode = 12
+    const J: SDLScancode = 13
+    const K: SDLScancode = 14
+    const L: SDLScancode = 15
+    const M: SDLScancode = 16
+    const N: SDLScancode = 17
+    const O: SDLScancode = 18
+    const P: SDLScancode = 19
+    const Q: SDLScancode = 20
+    const R: SDLScancode = 21
+    const S: SDLScancode = 22
+    const T: SDLScancode = 23
+    const U: SDLScancode = 24
+    const V: SDLScancode = 25
+    const W: SDLScancode = 26
+    const X: SDLScancode = 27
+    const Y: SDLScancode = 28
+    const Z: SDLScancode = 29
+    const _1: SDLScancode = 30
+    const _2: SDLScancode = 31
+    const _3: SDLScancode = 32
+    const _4: SDLScancode = 33
+    const _5: SDLScancode = 34
+    const _6: SDLScancode = 35
+    const _7: SDLScancode = 36
+    const _8: SDLScancode = 37
+    const _9: SDLScancode = 38
+    const _0: SDLScancode = 39
+    const Return: SDLScancode = 40
+    const Escape: SDLScancode = 41
+    const Backspace: SDLScancode = 42
+    const Tab: SDLScancode = 43
+    const Space: SDLScancode = 44
+    const Minus: SDLScancode = 45
+    const Equals: SDLScancode = 46
+    const Leftbracket: SDLScancode = 47
+    const Rightbracket: SDLScancode = 48
+    const Backslash: SDLScancode = 49
+    const Nonushash: SDLScancode = 50
+    const Semicolon: SDLScancode = 51
+    const Apostrophe: SDLScancode = 52
+    const Grave: SDLScancode = 53
+    const Comma: SDLScancode = 54
+    const Period: SDLScancode = 55
+    const Slash: SDLScancode = 56
+    const Capslock: SDLScancode = 57
+    const F1: SDLScancode = 58
+    const F2: SDLScancode = 59
+    const F3: SDLScancode = 60
+    const F4: SDLScancode = 61
+    const F5: SDLScancode = 62
+    const F6: SDLScancode = 63
+    const F7: SDLScancode = 64
+    const F8: SDLScancode = 65
+    const F9: SDLScancode = 66
+    const F10: SDLScancode = 67
+    const F11: SDLScancode = 68
+    const F12: SDLScancode = 69
+    const Printscreen: SDLScancode = 70
+    const Scrolllock: SDLScancode = 71
+    const Pause: SDLScancode = 72
+    const Insert: SDLScancode = 73
+    const Home: SDLScancode = 74
+    const Pageup: SDLScancode = 75
+    const Delete: SDLScancode = 76
+    const End: SDLScancode = 77
+    const Pagedown: SDLScancode = 78
+    const Right: SDLScancode = 79
+    const Left: SDLScancode = 80
+    const Down: SDLScancode = 81
+    const Up: SDLScancode = 82
+    const Numlockclear: SDLScancode = 83
+    const KpDivide: SDLScancode = 84
+    const KpMultiply: SDLScancode = 85
+    const KpMinus: SDLScancode = 86
+    const KpPlus: SDLScancode = 87
+    const KpEnter: SDLScancode = 88
+    const Kp1: SDLScancode = 89
+    const Kp2: SDLScancode = 90
+    const Kp3: SDLScancode = 91
+    const Kp4: SDLScancode = 92
+    const Kp5: SDLScancode = 93
+    const Kp6: SDLScancode = 94
+    const Kp7: SDLScancode = 95
+    const Kp8: SDLScancode = 96
+    const Kp9: SDLScancode = 97
+    const Kp0: SDLScancode = 98
+    const KpPeriod: SDLScancode = 99
+    const Nonusbackslash: SDLScancode = 100
+    const Application: SDLScancode = 101
+    const Power: SDLScancode = 102
+    const KpEquals: SDLScancode = 103
+    const F13: SDLScancode = 104
+    const F14: SDLScancode = 105
+    const F15: SDLScancode = 106
+    const F16: SDLScancode = 107
+    const F17: SDLScancode = 108
+    const F18: SDLScancode = 109
+    const F19: SDLScancode = 110
+    const F20: SDLScancode = 111
+    const F21: SDLScancode = 112
+    const F22: SDLScancode = 113
+    const F23: SDLScancode = 114
+    const F24: SDLScancode = 115
+    const Execute: SDLScancode = 116
+    const Help: SDLScancode = 117
+    const Menu: SDLScancode = 118
+    const Select: SDLScancode = 119
+    const Stop: SDLScancode = 120
+    const Again: SDLScancode = 121
+    const Undo: SDLScancode = 122
+    const Cut: SDLScancode = 123
+    const Copy: SDLScancode = 124
+    const Paste: SDLScancode = 125
+    const Find: SDLScancode = 126
+    const Mute: SDLScancode = 127
+    const Volumeup: SDLScancode = 128
+    const Volumedown: SDLScancode = 129
+    const KpComma: SDLScancode = 133
+    const KpEqualsas400: SDLScancode = 134
+    const International1: SDLScancode = 135
+    const International2: SDLScancode = 136
+    const International3: SDLScancode = 137
+    const International4: SDLScancode = 138
+    const International5: SDLScancode = 139
+    const International6: SDLScancode = 140
+    const International7: SDLScancode = 141
+    const International8: SDLScancode = 142
+    const International9: SDLScancode = 143
+    const Lang1: SDLScancode = 144
+    const Lang2: SDLScancode = 145
+    const Lang3: SDLScancode = 146
+    const Lang4: SDLScancode = 147
+    const Lang5: SDLScancode = 148
+    const Lang6: SDLScancode = 149
+    const Lang7: SDLScancode = 150
+    const Lang8: SDLScancode = 151
+    const Lang9: SDLScancode = 152
+    const Alterase: SDLScancode = 153
+    const Sysreq: SDLScancode = 154
+    const Cancel: SDLScancode = 155
+    const Clear: SDLScancode = 156
+    const Prior: SDLScancode = 157
+    const Return2: SDLScancode = 158
+    const Separator: SDLScancode = 159
+    const Out: SDLScancode = 160
+    const Oper: SDLScancode = 161
+    const Clearagain: SDLScancode = 162
+    const Crsel: SDLScancode = 163
+    const Exsel: SDLScancode = 164
+    const Front: SDLScancode = 165
+    const Kp00: SDLScancode = 176
+    const Kp000: SDLScancode = 177
+    const Thousandsseparator: SDLScancode = 178
+    const Decimalseparator: SDLScancode = 179
+    const Currencyunit: SDLScancode = 180
+    const Currencysubunit: SDLScancode = 181
+    const KpLeftparen: SDLScancode = 182
+    const KpRightparen: SDLScancode = 183
+    const KpLeftbrace: SDLScancode = 184
+    const KpRightbrace: SDLScancode = 185
+    const KpTab: SDLScancode = 186
+    const KpBackspace: SDLScancode = 187
+    const KpA: SDLScancode = 188
+    const KpB: SDLScancode = 189
+    const KpC: SDLScancode = 190
+    const KpD: SDLScancode = 191
+    const KpE: SDLScancode = 192
+    const KpF: SDLScancode = 193
+    const KpXor: SDLScancode = 194
+    const KpPower: SDLScancode = 195
+    const KpPercent: SDLScancode = 196
+    const KpLess: SDLScancode = 197
+    const KpGreater: SDLScancode = 198
+    const KpAmpersand: SDLScancode = 199
+    const KpDblampersand: SDLScancode = 200
+    const KpVerticalbar: SDLScancode = 201
+    const KpDblverticalbar: SDLScancode = 202
+    const KpColon: SDLScancode = 203
+    const KpHash: SDLScancode = 204
+    const KpSpace: SDLScancode = 205
+    const KpAt: SDLScancode = 206
+    const KpExclam: SDLScancode = 207
+    const KpMemstore: SDLScancode = 208
+    const KpMemrecall: SDLScancode = 209
+    const KpMemclear: SDLScancode = 210
+    const KpMemadd: SDLScancode = 211
+    const KpMemsubtract: SDLScancode = 212
+    const KpMemmultiply: SDLScancode = 213
+    const KpMemdivide: SDLScancode = 214
+    const KpPlusminus: SDLScancode = 215
+    const KpClear: SDLScancode = 216
+    const KpClearentry: SDLScancode = 217
+    const KpBinary: SDLScancode = 218
+    const KpOctal: SDLScancode = 219
+    const KpDecimal: SDLScancode = 220
+    const KpHexadecimal: SDLScancode = 221
+    const Lctrl: SDLScancode = 224
+    const Lshift: SDLScancode = 225
+    const Lalt: SDLScancode = 226
+    const Lgui: SDLScancode = 227
+    const Rctrl: SDLScancode = 228
+    const Rshift: SDLScancode = 229
+    const Ralt: SDLScancode = 230
+    const Rgui: SDLScancode = 231
+    const Mode: SDLScancode = 257
+    const Sleep: SDLScancode = 258
+    const Wake: SDLScancode = 259
+    const ChannelIncrement: SDLScancode = 260
+    const ChannelDecrement: SDLScancode = 261
+    const MediaPlay: SDLScancode = 262
+    const MediaPause: SDLScancode = 263
+    const MediaRecord: SDLScancode = 264
+    const MediaFastForward: SDLScancode = 265
+    const MediaRewind: SDLScancode = 266
+    const MediaNextTrack: SDLScancode = 267
+    const MediaPreviousTrack: SDLScancode = 268
+    const MediaStop: SDLScancode = 269
+    const MediaEject: SDLScancode = 270
+    const MediaPlayPause: SDLScancode = 271
+    const MediaSelect: SDLScancode = 272
+    const AcNew: SDLScancode = 273
+    const AcOpen: SDLScancode = 274
+    const AcClose: SDLScancode = 275
+    const AcExit: SDLScancode = 276
+    const AcSave: SDLScancode = 277
+    const AcPrint: SDLScancode = 278
+    const AcProperties: SDLScancode = 279
+    const AcSearch: SDLScancode = 280
+    const AcHome: SDLScancode = 281
+    const AcBack: SDLScancode = 282
+    const AcForward: SDLScancode = 283
+    const AcStop: SDLScancode = 284
+    const AcRefresh: SDLScancode = 285
+    const AcBookmarks: SDLScancode = 286
+    const Softleft: SDLScancode = 287
+    const Softright: SDLScancode = 288
+    const Call: SDLScancode = 289
+    const Endcall: SDLScancode = 290
+    const Reserved: SDLScancode = 400
+    const Count: SDLScancode = 512
+}
+type SDLTextInputType = distinct i32
+impl SDLTextInputType {
+    const Text: SDLTextInputType = 0
+    const TextName: SDLTextInputType = 1
+    const TextEmail: SDLTextInputType = 2
+    const TextUsername: SDLTextInputType = 3
+    const TextPasswordHidden: SDLTextInputType = 4
+    const TextPasswordVisible: SDLTextInputType = 5
+    const Number: SDLTextInputType = 6
+    const NumberPasswordHidden: SDLTextInputType = 7
+    const NumberPasswordVisible: SDLTextInputType = 8
+}
+type SDLCapitalization = distinct i32
+impl SDLCapitalization {
+    const None: SDLCapitalization = 0
+    const Sentences: SDLCapitalization = 1
+    const Words: SDLCapitalization = 2
+    const Letters: SDLCapitalization = 3
+}
+type SDLSystemCursor = distinct i32
+impl SDLSystemCursor {
+    const Default: SDLSystemCursor = 0
+    const Text: SDLSystemCursor = 1
+    const Wait: SDLSystemCursor = 2
+    const Crosshair: SDLSystemCursor = 3
+    const Progress: SDLSystemCursor = 4
+    const NwseResize: SDLSystemCursor = 5
+    const NeswResize: SDLSystemCursor = 6
+    const EwResize: SDLSystemCursor = 7
+    const NsResize: SDLSystemCursor = 8
+    const Move: SDLSystemCursor = 9
+    const NotAllowed: SDLSystemCursor = 10
+    const Pointer: SDLSystemCursor = 11
+    const NwResize: SDLSystemCursor = 12
+    const NResize: SDLSystemCursor = 13
+    const NeResize: SDLSystemCursor = 14
+    const EResize: SDLSystemCursor = 15
+    const SeResize: SDLSystemCursor = 16
+    const SResize: SDLSystemCursor = 17
+    const SwResize: SDLSystemCursor = 18
+    const WResize: SDLSystemCursor = 19
+    const Count: SDLSystemCursor = 20
+}
+type SDLMouseWheelDirection = distinct i32
+impl SDLMouseWheelDirection {
+    const Normal: SDLMouseWheelDirection = 0
+    const Flipped: SDLMouseWheelDirection = 1
+}
+type SDLTouchDeviceType = distinct i32
+impl SDLTouchDeviceType {
+    const Invalid: SDLTouchDeviceType = -1
+    const Direct: SDLTouchDeviceType = 0
+    const IndirectAbsolute: SDLTouchDeviceType = 1
+    const IndirectRelative: SDLTouchDeviceType = 2
+}
+type SDLPenAxis = distinct i32
+impl SDLPenAxis {
+    const Pressure: SDLPenAxis = 0
+    const Xtilt: SDLPenAxis = 1
+    const Ytilt: SDLPenAxis = 2
+    const Distance: SDLPenAxis = 3
+    const Rotation: SDLPenAxis = 4
+    const Slider: SDLPenAxis = 5
+    const TangentialPressure: SDLPenAxis = 6
+    const Count: SDLPenAxis = 7
+}
+type SDLPenDeviceType = distinct i32
+impl SDLPenDeviceType {
+    const Invalid: SDLPenDeviceType = -1
+    const Unknown: SDLPenDeviceType = 0
+    const Direct: SDLPenDeviceType = 1
+    const Indirect: SDLPenDeviceType = 2
+}
+type SDLEventType = distinct i32
+impl SDLEventType {
+    const First: SDLEventType = 0
+    const Quit: SDLEventType = 256
+    const Terminating: SDLEventType = 257
+    const LowMemory: SDLEventType = 258
+    const WillEnterBackground: SDLEventType = 259
+    const DidEnterBackground: SDLEventType = 260
+    const WillEnterForeground: SDLEventType = 261
+    const DidEnterForeground: SDLEventType = 262
+    const LocaleChanged: SDLEventType = 263
+    const SystemThemeChanged: SDLEventType = 264
+    const DisplayOrientation: SDLEventType = 337
+    const DisplayAdded: SDLEventType = 338
+    const DisplayRemoved: SDLEventType = 339
+    const DisplayMoved: SDLEventType = 340
+    const DisplayDesktopModeChanged: SDLEventType = 341
+    const DisplayCurrentModeChanged: SDLEventType = 342
+    const DisplayContentScaleChanged: SDLEventType = 343
+    const DisplayUsableBoundsChanged: SDLEventType = 344
+    const DisplayFirst: SDLEventType = 337
+    const DisplayLast: SDLEventType = 344
+    const WindowShown: SDLEventType = 514
+    const WindowHidden: SDLEventType = 515
+    const WindowExposed: SDLEventType = 516
+    const WindowMoved: SDLEventType = 517
+    const WindowResized: SDLEventType = 518
+    const WindowPixelSizeChanged: SDLEventType = 519
+    const WindowMetalViewResized: SDLEventType = 520
+    const WindowMinimized: SDLEventType = 521
+    const WindowMaximized: SDLEventType = 522
+    const WindowRestored: SDLEventType = 523
+    const WindowMouseEnter: SDLEventType = 524
+    const WindowMouseLeave: SDLEventType = 525
+    const WindowFocusGained: SDLEventType = 526
+    const WindowFocusLost: SDLEventType = 527
+    const WindowCloseRequested: SDLEventType = 528
+    const WindowHitTest: SDLEventType = 529
+    const WindowIccprofChanged: SDLEventType = 530
+    const WindowDisplayChanged: SDLEventType = 531
+    const WindowDisplayScaleChanged: SDLEventType = 532
+    const WindowSafeAreaChanged: SDLEventType = 533
+    const WindowOccluded: SDLEventType = 534
+    const WindowEnterFullscreen: SDLEventType = 535
+    const WindowLeaveFullscreen: SDLEventType = 536
+    const WindowDestroyed: SDLEventType = 537
+    const WindowHdrStateChanged: SDLEventType = 538
+    const WindowFirst: SDLEventType = 514
+    const WindowLast: SDLEventType = 538
+    const KeyDown: SDLEventType = 768
+    const KeyUp: SDLEventType = 769
+    const TextEditing: SDLEventType = 770
+    const TextInput: SDLEventType = 771
+    const KeymapChanged: SDLEventType = 772
+    const KeyboardAdded: SDLEventType = 773
+    const KeyboardRemoved: SDLEventType = 774
+    const TextEditingCandidates: SDLEventType = 775
+    const ScreenKeyboardShown: SDLEventType = 776
+    const ScreenKeyboardHidden: SDLEventType = 777
+    const MouseMotion: SDLEventType = 1024
+    const MouseButtonDown: SDLEventType = 1025
+    const MouseButtonUp: SDLEventType = 1026
+    const MouseWheel: SDLEventType = 1027
+    const MouseAdded: SDLEventType = 1028
+    const MouseRemoved: SDLEventType = 1029
+    const JoystickAxisMotion: SDLEventType = 1536
+    const JoystickBallMotion: SDLEventType = 1537
+    const JoystickHatMotion: SDLEventType = 1538
+    const JoystickButtonDown: SDLEventType = 1539
+    const JoystickButtonUp: SDLEventType = 1540
+    const JoystickAdded: SDLEventType = 1541
+    const JoystickRemoved: SDLEventType = 1542
+    const JoystickBatteryUpdated: SDLEventType = 1543
+    const JoystickUpdateComplete: SDLEventType = 1544
+    const GamepadAxisMotion: SDLEventType = 1616
+    const GamepadButtonDown: SDLEventType = 1617
+    const GamepadButtonUp: SDLEventType = 1618
+    const GamepadAdded: SDLEventType = 1619
+    const GamepadRemoved: SDLEventType = 1620
+    const GamepadRemapped: SDLEventType = 1621
+    const GamepadTouchpadDown: SDLEventType = 1622
+    const GamepadTouchpadMotion: SDLEventType = 1623
+    const GamepadTouchpadUp: SDLEventType = 1624
+    const GamepadSensorUpdate: SDLEventType = 1625
+    const GamepadUpdateComplete: SDLEventType = 1626
+    const GamepadSteamHandleUpdated: SDLEventType = 1627
+    const FingerDown: SDLEventType = 1792
+    const FingerUp: SDLEventType = 1793
+    const FingerMotion: SDLEventType = 1794
+    const FingerCanceled: SDLEventType = 1795
+    const PinchBegin: SDLEventType = 1808
+    const PinchUpdate: SDLEventType = 1809
+    const PinchEnd: SDLEventType = 1810
+    const ClipboardUpdate: SDLEventType = 2304
+    const DropFile: SDLEventType = 4096
+    const DropText: SDLEventType = 4097
+    const DropBegin: SDLEventType = 4098
+    const DropComplete: SDLEventType = 4099
+    const DropPosition: SDLEventType = 4100
+    const AudioDeviceAdded: SDLEventType = 4352
+    const AudioDeviceRemoved: SDLEventType = 4353
+    const AudioDeviceFormatChanged: SDLEventType = 4354
+    const SensorUpdate: SDLEventType = 4608
+    const PenProximityIn: SDLEventType = 4864
+    const PenProximityOut: SDLEventType = 4865
+    const PenDown: SDLEventType = 4866
+    const PenUp: SDLEventType = 4867
+    const PenButtonDown: SDLEventType = 4868
+    const PenButtonUp: SDLEventType = 4869
+    const PenMotion: SDLEventType = 4870
+    const PenAxis: SDLEventType = 4871
+    const CameraDeviceAdded: SDLEventType = 5120
+    const CameraDeviceRemoved: SDLEventType = 5121
+    const CameraDeviceApproved: SDLEventType = 5122
+    const CameraDeviceDenied: SDLEventType = 5123
+    const RenderTargetsReset: SDLEventType = 8192
+    const RenderDeviceReset: SDLEventType = 8193
+    const RenderDeviceLost: SDLEventType = 8194
+    const Private0: SDLEventType = 16384
+    const Private1: SDLEventType = 16385
+    const Private2: SDLEventType = 16386
+    const Private3: SDLEventType = 16387
+    const PollSentinel: SDLEventType = 32512
+    const User: SDLEventType = 32768
+    const Last: SDLEventType = 65535
+    const EnumPadding: SDLEventType = 2147483647
+}
+type SDLEventAction = distinct i32
+impl SDLEventAction {
+    const Addevent: SDLEventAction = 0
+    const Peekevent: SDLEventAction = 1
+    const Getevent: SDLEventAction = 2
+}
+type SDLFolder = distinct i32
+impl SDLFolder {
+    const Home: SDLFolder = 0
+    const Desktop: SDLFolder = 1
+    const Documents: SDLFolder = 2
+    const Downloads: SDLFolder = 3
+    const Music: SDLFolder = 4
+    const Pictures: SDLFolder = 5
+    const Publicshare: SDLFolder = 6
+    const Savedgames: SDLFolder = 7
+    const Screenshots: SDLFolder = 8
+    const Templates: SDLFolder = 9
+    const Videos: SDLFolder = 10
+    const Count: SDLFolder = 11
+}
+type SDLPathType = distinct i32
+impl SDLPathType {
+    const None: SDLPathType = 0
+    const File: SDLPathType = 1
+    const Directory: SDLPathType = 2
+    const Other: SDLPathType = 3
+}
+type SDLEnumerationResult = distinct i32
+impl SDLEnumerationResult {
+    const Continue: SDLEnumerationResult = 0
+    const Success: SDLEnumerationResult = 1
+    const Failure: SDLEnumerationResult = 2
+}
+type SDLGPUPrimitiveType = distinct i32
+impl SDLGPUPrimitiveType {
+    const Trianglelist: SDLGPUPrimitiveType = 0
+    const Trianglestrip: SDLGPUPrimitiveType = 1
+    const Linelist: SDLGPUPrimitiveType = 2
+    const Linestrip: SDLGPUPrimitiveType = 3
+    const Pointlist: SDLGPUPrimitiveType = 4
+}
+type SDLGPULoadOp = distinct i32
+impl SDLGPULoadOp {
+    const Load: SDLGPULoadOp = 0
+    const Clear: SDLGPULoadOp = 1
+    const DontCare: SDLGPULoadOp = 2
+}
+type SDLGPUStoreOp = distinct i32
+impl SDLGPUStoreOp {
+    const Store: SDLGPUStoreOp = 0
+    const DontCare: SDLGPUStoreOp = 1
+    const Resolve: SDLGPUStoreOp = 2
+    const ResolveAndStore: SDLGPUStoreOp = 3
+}
+type SDLGPUIndexElementSize = distinct i32
+impl SDLGPUIndexElementSize {
+    const _16BIT: SDLGPUIndexElementSize = 0
+    const _32BIT: SDLGPUIndexElementSize = 1
+}
+type SDLGPUTextureFormat = distinct i32
+impl SDLGPUTextureFormat {
+    const Invalid: SDLGPUTextureFormat = 0
+    const A8Unorm: SDLGPUTextureFormat = 1
+    const R8Unorm: SDLGPUTextureFormat = 2
+    const R8g8Unorm: SDLGPUTextureFormat = 3
+    const R8g8b8a8Unorm: SDLGPUTextureFormat = 4
+    const R16Unorm: SDLGPUTextureFormat = 5
+    const R16g16Unorm: SDLGPUTextureFormat = 6
+    const R16g16b16a16Unorm: SDLGPUTextureFormat = 7
+    const R10g10b10a2Unorm: SDLGPUTextureFormat = 8
+    const B5g6r5Unorm: SDLGPUTextureFormat = 9
+    const B5g5r5a1Unorm: SDLGPUTextureFormat = 10
+    const B4g4r4a4Unorm: SDLGPUTextureFormat = 11
+    const B8g8r8a8Unorm: SDLGPUTextureFormat = 12
+    const Bc1RgbaUnorm: SDLGPUTextureFormat = 13
+    const Bc2RgbaUnorm: SDLGPUTextureFormat = 14
+    const Bc3RgbaUnorm: SDLGPUTextureFormat = 15
+    const Bc4RUnorm: SDLGPUTextureFormat = 16
+    const Bc5RgUnorm: SDLGPUTextureFormat = 17
+    const Bc7RgbaUnorm: SDLGPUTextureFormat = 18
+    const Bc6hRgbFloat: SDLGPUTextureFormat = 19
+    const Bc6hRgbUfloat: SDLGPUTextureFormat = 20
+    const R8Snorm: SDLGPUTextureFormat = 21
+    const R8g8Snorm: SDLGPUTextureFormat = 22
+    const R8g8b8a8Snorm: SDLGPUTextureFormat = 23
+    const R16Snorm: SDLGPUTextureFormat = 24
+    const R16g16Snorm: SDLGPUTextureFormat = 25
+    const R16g16b16a16Snorm: SDLGPUTextureFormat = 26
+    const R16Float: SDLGPUTextureFormat = 27
+    const R16g16Float: SDLGPUTextureFormat = 28
+    const R16g16b16a16Float: SDLGPUTextureFormat = 29
+    const R32Float: SDLGPUTextureFormat = 30
+    const R32g32Float: SDLGPUTextureFormat = 31
+    const R32g32b32a32Float: SDLGPUTextureFormat = 32
+    const R11g11b10Ufloat: SDLGPUTextureFormat = 33
+    const R8Uint: SDLGPUTextureFormat = 34
+    const R8g8Uint: SDLGPUTextureFormat = 35
+    const R8g8b8a8Uint: SDLGPUTextureFormat = 36
+    const R16Uint: SDLGPUTextureFormat = 37
+    const R16g16Uint: SDLGPUTextureFormat = 38
+    const R16g16b16a16Uint: SDLGPUTextureFormat = 39
+    const R32Uint: SDLGPUTextureFormat = 40
+    const R32g32Uint: SDLGPUTextureFormat = 41
+    const R32g32b32a32Uint: SDLGPUTextureFormat = 42
+    const R8Int: SDLGPUTextureFormat = 43
+    const R8g8Int: SDLGPUTextureFormat = 44
+    const R8g8b8a8Int: SDLGPUTextureFormat = 45
+    const R16Int: SDLGPUTextureFormat = 46
+    const R16g16Int: SDLGPUTextureFormat = 47
+    const R16g16b16a16Int: SDLGPUTextureFormat = 48
+    const R32Int: SDLGPUTextureFormat = 49
+    const R32g32Int: SDLGPUTextureFormat = 50
+    const R32g32b32a32Int: SDLGPUTextureFormat = 51
+    const R8g8b8a8UnormSrgb: SDLGPUTextureFormat = 52
+    const B8g8r8a8UnormSrgb: SDLGPUTextureFormat = 53
+    const Bc1RgbaUnormSrgb: SDLGPUTextureFormat = 54
+    const Bc2RgbaUnormSrgb: SDLGPUTextureFormat = 55
+    const Bc3RgbaUnormSrgb: SDLGPUTextureFormat = 56
+    const Bc7RgbaUnormSrgb: SDLGPUTextureFormat = 57
+    const D16Unorm: SDLGPUTextureFormat = 58
+    const D24Unorm: SDLGPUTextureFormat = 59
+    const D32Float: SDLGPUTextureFormat = 60
+    const D24UnormS8Uint: SDLGPUTextureFormat = 61
+    const D32FloatS8Uint: SDLGPUTextureFormat = 62
+    const ASTC4x4UNORM: SDLGPUTextureFormat = 63
+    const ASTC5x4UNORM: SDLGPUTextureFormat = 64
+    const ASTC5x5UNORM: SDLGPUTextureFormat = 65
+    const ASTC6x5UNORM: SDLGPUTextureFormat = 66
+    const ASTC6x6UNORM: SDLGPUTextureFormat = 67
+    const ASTC8x5UNORM: SDLGPUTextureFormat = 68
+    const ASTC8x6UNORM: SDLGPUTextureFormat = 69
+    const ASTC8x8UNORM: SDLGPUTextureFormat = 70
+    const ASTC10x5UNORM: SDLGPUTextureFormat = 71
+    const ASTC10x6UNORM: SDLGPUTextureFormat = 72
+    const ASTC10x8UNORM: SDLGPUTextureFormat = 73
+    const ASTC10x10UNORM: SDLGPUTextureFormat = 74
+    const ASTC12x10UNORM: SDLGPUTextureFormat = 75
+    const ASTC12x12UNORM: SDLGPUTextureFormat = 76
+    const ASTC4x4UNORMSRGB: SDLGPUTextureFormat = 77
+    const ASTC5x4UNORMSRGB: SDLGPUTextureFormat = 78
+    const ASTC5x5UNORMSRGB: SDLGPUTextureFormat = 79
+    const ASTC6x5UNORMSRGB: SDLGPUTextureFormat = 80
+    const ASTC6x6UNORMSRGB: SDLGPUTextureFormat = 81
+    const ASTC8x5UNORMSRGB: SDLGPUTextureFormat = 82
+    const ASTC8x6UNORMSRGB: SDLGPUTextureFormat = 83
+    const ASTC8x8UNORMSRGB: SDLGPUTextureFormat = 84
+    const ASTC10x5UNORMSRGB: SDLGPUTextureFormat = 85
+    const ASTC10x6UNORMSRGB: SDLGPUTextureFormat = 86
+    const ASTC10x8UNORMSRGB: SDLGPUTextureFormat = 87
+    const ASTC10x10UNORMSRGB: SDLGPUTextureFormat = 88
+    const ASTC12x10UNORMSRGB: SDLGPUTextureFormat = 89
+    const ASTC12x12UNORMSRGB: SDLGPUTextureFormat = 90
+    const ASTC4x4FLOAT: SDLGPUTextureFormat = 91
+    const ASTC5x4FLOAT: SDLGPUTextureFormat = 92
+    const ASTC5x5FLOAT: SDLGPUTextureFormat = 93
+    const ASTC6x5FLOAT: SDLGPUTextureFormat = 94
+    const ASTC6x6FLOAT: SDLGPUTextureFormat = 95
+    const ASTC8x5FLOAT: SDLGPUTextureFormat = 96
+    const ASTC8x6FLOAT: SDLGPUTextureFormat = 97
+    const ASTC8x8FLOAT: SDLGPUTextureFormat = 98
+    const ASTC10x5FLOAT: SDLGPUTextureFormat = 99
+    const ASTC10x6FLOAT: SDLGPUTextureFormat = 100
+    const ASTC10x8FLOAT: SDLGPUTextureFormat = 101
+    const ASTC10x10FLOAT: SDLGPUTextureFormat = 102
+    const ASTC12x10FLOAT: SDLGPUTextureFormat = 103
+    const ASTC12x12FLOAT: SDLGPUTextureFormat = 104
+}
+type SDLGPUTextureType = distinct i32
+impl SDLGPUTextureType {
+    const _2D: SDLGPUTextureType = 0
+    const _2D_ARRAY: SDLGPUTextureType = 1
+    const _3D: SDLGPUTextureType = 2
+    const Cube: SDLGPUTextureType = 3
+    const CubeArray: SDLGPUTextureType = 4
+}
+type SDLGPUSampleCount = distinct i32
+impl SDLGPUSampleCount {
+    const _1: SDLGPUSampleCount = 0
+    const _2: SDLGPUSampleCount = 1
+    const _4: SDLGPUSampleCount = 2
+    const _8: SDLGPUSampleCount = 3
+}
+type SDLGPUCubeMapFace = distinct i32
+impl SDLGPUCubeMapFace {
+    const Positivex: SDLGPUCubeMapFace = 0
+    const Negativex: SDLGPUCubeMapFace = 1
+    const Positivey: SDLGPUCubeMapFace = 2
+    const Negativey: SDLGPUCubeMapFace = 3
+    const Positivez: SDLGPUCubeMapFace = 4
+    const Negativez: SDLGPUCubeMapFace = 5
+}
+type SDLGPUTransferBufferUsage = distinct i32
+impl SDLGPUTransferBufferUsage {
+    const Upload: SDLGPUTransferBufferUsage = 0
+    const Download: SDLGPUTransferBufferUsage = 1
+}
+type SDLGPUShaderStage = distinct i32
+impl SDLGPUShaderStage {
+    const Vertex: SDLGPUShaderStage = 0
+    const Fragment: SDLGPUShaderStage = 1
+}
+type SDLGPUVertexElementFormat = distinct i32
+impl SDLGPUVertexElementFormat {
+    const Invalid: SDLGPUVertexElementFormat = 0
+    const Int: SDLGPUVertexElementFormat = 1
+    const Int2: SDLGPUVertexElementFormat = 2
+    const Int3: SDLGPUVertexElementFormat = 3
+    const Int4: SDLGPUVertexElementFormat = 4
+    const Uint: SDLGPUVertexElementFormat = 5
+    const Uint2: SDLGPUVertexElementFormat = 6
+    const Uint3: SDLGPUVertexElementFormat = 7
+    const Uint4: SDLGPUVertexElementFormat = 8
+    const Float: SDLGPUVertexElementFormat = 9
+    const Float2: SDLGPUVertexElementFormat = 10
+    const Float3: SDLGPUVertexElementFormat = 11
+    const Float4: SDLGPUVertexElementFormat = 12
+    const Byte2: SDLGPUVertexElementFormat = 13
+    const Byte4: SDLGPUVertexElementFormat = 14
+    const Ubyte2: SDLGPUVertexElementFormat = 15
+    const Ubyte4: SDLGPUVertexElementFormat = 16
+    const Byte2Norm: SDLGPUVertexElementFormat = 17
+    const Byte4Norm: SDLGPUVertexElementFormat = 18
+    const Ubyte2Norm: SDLGPUVertexElementFormat = 19
+    const Ubyte4Norm: SDLGPUVertexElementFormat = 20
+    const Short2: SDLGPUVertexElementFormat = 21
+    const Short4: SDLGPUVertexElementFormat = 22
+    const Ushort2: SDLGPUVertexElementFormat = 23
+    const Ushort4: SDLGPUVertexElementFormat = 24
+    const Short2Norm: SDLGPUVertexElementFormat = 25
+    const Short4Norm: SDLGPUVertexElementFormat = 26
+    const Ushort2Norm: SDLGPUVertexElementFormat = 27
+    const Ushort4Norm: SDLGPUVertexElementFormat = 28
+    const Half2: SDLGPUVertexElementFormat = 29
+    const Half4: SDLGPUVertexElementFormat = 30
+}
+type SDLGPUVertexInputRate = distinct i32
+impl SDLGPUVertexInputRate {
+    const Vertex: SDLGPUVertexInputRate = 0
+    const Instance: SDLGPUVertexInputRate = 1
+}
+type SDLGPUFillMode = distinct i32
+impl SDLGPUFillMode {
+    const Fill: SDLGPUFillMode = 0
+    const Line: SDLGPUFillMode = 1
+}
+type SDLGPUCullMode = distinct i32
+impl SDLGPUCullMode {
+    const None: SDLGPUCullMode = 0
+    const Front: SDLGPUCullMode = 1
+    const Back: SDLGPUCullMode = 2
+}
+type SDLGPUFrontFace = distinct i32
+impl SDLGPUFrontFace {
+    const CounterClockwise: SDLGPUFrontFace = 0
+    const Clockwise: SDLGPUFrontFace = 1
+}
+type SDLGPUCompareOp = distinct i32
+impl SDLGPUCompareOp {
+    const Invalid: SDLGPUCompareOp = 0
+    const Never: SDLGPUCompareOp = 1
+    const Less: SDLGPUCompareOp = 2
+    const Equal: SDLGPUCompareOp = 3
+    const LessOrEqual: SDLGPUCompareOp = 4
+    const Greater: SDLGPUCompareOp = 5
+    const NotEqual: SDLGPUCompareOp = 6
+    const GreaterOrEqual: SDLGPUCompareOp = 7
+    const Always: SDLGPUCompareOp = 8
+}
+type SDLGPUStencilOp = distinct i32
+impl SDLGPUStencilOp {
+    const Invalid: SDLGPUStencilOp = 0
+    const Keep: SDLGPUStencilOp = 1
+    const Zero: SDLGPUStencilOp = 2
+    const Replace: SDLGPUStencilOp = 3
+    const IncrementAndClamp: SDLGPUStencilOp = 4
+    const DecrementAndClamp: SDLGPUStencilOp = 5
+    const Invert: SDLGPUStencilOp = 6
+    const IncrementAndWrap: SDLGPUStencilOp = 7
+    const DecrementAndWrap: SDLGPUStencilOp = 8
+}
+type SDLGPUBlendOp = distinct i32
+impl SDLGPUBlendOp {
+    const Invalid: SDLGPUBlendOp = 0
+    const Add: SDLGPUBlendOp = 1
+    const Subtract: SDLGPUBlendOp = 2
+    const ReverseSubtract: SDLGPUBlendOp = 3
+    const Min: SDLGPUBlendOp = 4
+    const Max: SDLGPUBlendOp = 5
+}
+type SDLGPUBlendFactor = distinct i32
+impl SDLGPUBlendFactor {
+    const Invalid: SDLGPUBlendFactor = 0
+    const Zero: SDLGPUBlendFactor = 1
+    const One: SDLGPUBlendFactor = 2
+    const SrcColor: SDLGPUBlendFactor = 3
+    const OneMinusSrcColor: SDLGPUBlendFactor = 4
+    const DstColor: SDLGPUBlendFactor = 5
+    const OneMinusDstColor: SDLGPUBlendFactor = 6
+    const SrcAlpha: SDLGPUBlendFactor = 7
+    const OneMinusSrcAlpha: SDLGPUBlendFactor = 8
+    const DstAlpha: SDLGPUBlendFactor = 9
+    const OneMinusDstAlpha: SDLGPUBlendFactor = 10
+    const ConstantColor: SDLGPUBlendFactor = 11
+    const OneMinusConstantColor: SDLGPUBlendFactor = 12
+    const SrcAlphaSaturate: SDLGPUBlendFactor = 13
+}
+type SDLGPUFilter = distinct i32
+impl SDLGPUFilter {
+    const Nearest: SDLGPUFilter = 0
+    const Linear: SDLGPUFilter = 1
+}
+type SDLGPUSamplerMipmapMode = distinct i32
+impl SDLGPUSamplerMipmapMode {
+    const Nearest: SDLGPUSamplerMipmapMode = 0
+    const Linear: SDLGPUSamplerMipmapMode = 1
+}
+type SDLGPUSamplerAddressMode = distinct i32
+impl SDLGPUSamplerAddressMode {
+    const Repeat: SDLGPUSamplerAddressMode = 0
+    const MirroredRepeat: SDLGPUSamplerAddressMode = 1
+    const ClampToEdge: SDLGPUSamplerAddressMode = 2
+}
+type SDLGPUPresentMode = distinct i32
+impl SDLGPUPresentMode {
+    const Vsync: SDLGPUPresentMode = 0
+    const Immediate: SDLGPUPresentMode = 1
+    const Mailbox: SDLGPUPresentMode = 2
+}
+type SDLGPUSwapchainComposition = distinct i32
+impl SDLGPUSwapchainComposition {
+    const Sdr: SDLGPUSwapchainComposition = 0
+    const SdrLinear: SDLGPUSwapchainComposition = 1
+    const HdrExtendedLinear: SDLGPUSwapchainComposition = 2
+    const Hdr10St2084: SDLGPUSwapchainComposition = 3
+}
+type SDLHidBusType = distinct i32
+impl SDLHidBusType {
+    const Unknown: SDLHidBusType = 0
+    const Usb: SDLHidBusType = 1
+    const Bluetooth: SDLHidBusType = 2
+    const I2c: SDLHidBusType = 3
+    const Spi: SDLHidBusType = 4
+}
+type SDLHintPriority = distinct i32
+impl SDLHintPriority {
+    const Default: SDLHintPriority = 0
+    const Normal: SDLHintPriority = 1
+    const Override: SDLHintPriority = 2
+}
+type SDLAppResult = distinct i32
+impl SDLAppResult {
+    const Continue: SDLAppResult = 0
+    const Success: SDLAppResult = 1
+    const Failure: SDLAppResult = 2
+}
+type SDLLogCategory = distinct i32
+impl SDLLogCategory {
+    const Application: SDLLogCategory = 0
+    const Error: SDLLogCategory = 1
+    const Assert: SDLLogCategory = 2
+    const System: SDLLogCategory = 3
+    const Audio: SDLLogCategory = 4
+    const Video: SDLLogCategory = 5
+    const Render: SDLLogCategory = 6
+    const Input: SDLLogCategory = 7
+    const Test: SDLLogCategory = 8
+    const Gpu: SDLLogCategory = 9
+    const Reserved2: SDLLogCategory = 10
+    const Reserved3: SDLLogCategory = 11
+    const Reserved4: SDLLogCategory = 12
+    const Reserved5: SDLLogCategory = 13
+    const Reserved6: SDLLogCategory = 14
+    const Reserved7: SDLLogCategory = 15
+    const Reserved8: SDLLogCategory = 16
+    const Reserved9: SDLLogCategory = 17
+    const Reserved10: SDLLogCategory = 18
+    const Custom: SDLLogCategory = 19
+}
+type SDLLogPriority = distinct i32
+impl SDLLogPriority {
+    const Invalid: SDLLogPriority = 0
+    const Trace: SDLLogPriority = 1
+    const Verbose: SDLLogPriority = 2
+    const Debug: SDLLogPriority = 3
+    const Info: SDLLogPriority = 4
+    const Warn: SDLLogPriority = 5
+    const Error: SDLLogPriority = 6
+    const Critical: SDLLogPriority = 7
+    const Count: SDLLogPriority = 8
+}
+type SDLMessageBoxColorType = distinct i32
+impl SDLMessageBoxColorType {
+    const Background: SDLMessageBoxColorType = 0
+    const Text: SDLMessageBoxColorType = 1
+    const ButtonBorder: SDLMessageBoxColorType = 2
+    const ButtonBackground: SDLMessageBoxColorType = 3
+    const ButtonSelected: SDLMessageBoxColorType = 4
+    const Count: SDLMessageBoxColorType = 5
+}
+type SDLProcessIO = distinct i32
+impl SDLProcessIO {
+    const Inherited: SDLProcessIO = 0
+    const Null: SDLProcessIO = 1
+    const App: SDLProcessIO = 2
+    const Redirect: SDLProcessIO = 3
+}
+type SDLTextureAccess = distinct i32
+impl SDLTextureAccess {
+    const Static: SDLTextureAccess = 0
+    const Streaming: SDLTextureAccess = 1
+    const Target: SDLTextureAccess = 2
+}
+type SDLTextureAddressMode = distinct i32
+impl SDLTextureAddressMode {
+    const Invalid: SDLTextureAddressMode = -1
+    const Auto: SDLTextureAddressMode = 0
+    const Clamp: SDLTextureAddressMode = 1
+    const Wrap: SDLTextureAddressMode = 2
+}
+type SDLRendererLogicalPresentation = distinct i32
+impl SDLRendererLogicalPresentation {
+    const Disabled: SDLRendererLogicalPresentation = 0
+    const Stretch: SDLRendererLogicalPresentation = 1
+    const Letterbox: SDLRendererLogicalPresentation = 2
+    const Overscan: SDLRendererLogicalPresentation = 3
+    const IntegerScale: SDLRendererLogicalPresentation = 4
+}
+type SDLSandbox = distinct i32
+impl SDLSandbox {
+    const None: SDLSandbox = 0
+    const UnknownContainer: SDLSandbox = 1
+    const Flatpak: SDLSandbox = 2
+    const Snap: SDLSandbox = 3
+    const Macos: SDLSandbox = 4
+}
+type SDLDateFormat = distinct i32
+impl SDLDateFormat {
+    const Yyyymmdd: SDLDateFormat = 0
+    const Ddmmyyyy: SDLDateFormat = 1
+    const Mmddyyyy: SDLDateFormat = 2
+}
+type SDLTimeFormat = distinct i32
+impl SDLTimeFormat {
+    const _24HR: SDLTimeFormat = 0
+    const _12HR: SDLTimeFormat = 1
+}
+const SDL_MAX_SINT8: i8 = 127
+const SDL_MAX_UINT8: u8 = 255
+const SDL_MIN_UINT8: u8 = 0
+const SDL_MAX_SINT16: i16 = 32767
+const SDL_MAX_UINT16: u16 = 65535
+const SDL_MIN_UINT16: u16 = 0
+const SDL_MAX_SINT32: i32 = 2147483647
+const SDL_MAX_UINT32: u32 = 4294967295
+const SDL_MIN_UINT32: u32 = 0
+const SDL_MAX_SINT64: i64 = 9223372036854775807
+const SDL_MAX_UINT64: u64 = 18446744073709551615
+const SDL_MIN_UINT64: u64 = 0
+const SDL_MAX_TIME: i64 = 9223372036854775807
+const SDL_ICONV_ERROR: usize = 18446744073709551615
+const SDL_ICONV_E2BIG: usize = 18446744073709551614
+const SDL_ICONV_EILSEQ: usize = 18446744073709551613
+const SDL_ICONV_EINVAL: usize = 18446744073709551612
+const SDL_LINE: i32 = 62
+const SDL_BeginThreadFunction: * = som::mem::null()
+const SDL_EndThreadFunction: * = som::mem::null()
+const SDL_AUDIO_DEVICE_DEFAULT_PLAYBACK: u32 = 4294967295
+const SDL_AUDIO_DEVICE_DEFAULT_RECORDING: u32 = 4294967294
+const SDL_WINDOW_FULLSCREEN: u64 = 1
+const SDL_WINDOW_OPENGL: u64 = 2
+const SDL_WINDOW_OCCLUDED: u64 = 4
+const SDL_WINDOW_HIDDEN: u64 = 8
+const SDL_WINDOW_BORDERLESS: u64 = 16
+const SDL_WINDOW_RESIZABLE: u64 = 32
+const SDL_WINDOW_MINIMIZED: u64 = 64
+const SDL_WINDOW_MAXIMIZED: u64 = 128
+const SDL_WINDOW_MOUSE_GRABBED: u64 = 256
+const SDL_WINDOW_INPUT_FOCUS: u64 = 512
+const SDL_WINDOW_MOUSE_FOCUS: u64 = 1024
+const SDL_WINDOW_EXTERNAL: u64 = 2048
+const SDL_WINDOW_MODAL: u64 = 4096
+const SDL_WINDOW_HIGH_PIXEL_DENSITY: u64 = 8192
+const SDL_WINDOW_MOUSE_CAPTURE: u64 = 16384
+const SDL_WINDOW_MOUSE_RELATIVE_MODE: u64 = 32768
+const SDL_WINDOW_ALWAYS_ON_TOP: u64 = 65536
+const SDL_WINDOW_UTILITY: u64 = 131072
+const SDL_WINDOW_TOOLTIP: u64 = 262144
+const SDL_WINDOW_POPUP_MENU: u64 = 524288
+const SDL_WINDOW_KEYBOARD_GRABBED: u64 = 1048576
+const SDL_WINDOW_FILL_DOCUMENT: u64 = 2097152
+const SDL_WINDOW_VULKAN: u64 = 268435456
+const SDL_WINDOW_METAL: u64 = 536870912
+const SDL_WINDOW_TRANSPARENT: u64 = 1073741824
+const SDL_WINDOW_NOT_FOCUSABLE: u64 = 2147483648
+const SDL_WINDOWPOS_UNDEFINED: u32 = 536805376
+const SDL_WINDOWPOS_CENTERED: u32 = 805240832
+const SDL_BUTTON_LMASK: u32 = 1
+const SDL_BUTTON_MMASK: u32 = 2
+const SDL_BUTTON_RMASK: u32 = 4
+const SDL_BUTTON_X1MASK: u32 = 8
+const SDL_BUTTON_X2MASK: u32 = 16
+const SDL_TOUCH_MOUSEID: u32 = 4294967295
+const SDL_MOUSE_TOUCHID: u64 = 18446744073709551615
+const SDL_PEN_MOUSEID: u32 = 4294967294
+const SDL_PEN_TOUCHID: u64 = 18446744073709551614
+const SDL_VERSION: i32 = 3004022
+struct SDLAsyncIO
+struct SDLAsyncIOQueue
+struct SDLAudioStream
+struct SDLCamera
+struct SDLCondition
+struct SDLCursor
+struct SDLDisplayModeData
+struct SDLEnvironment
+struct SDLGLContextState
+struct SDLGPUBuffer
+struct SDLGPUCommandBuffer
+struct SDLGPUComputePass
+struct SDLGPUComputePipeline
+struct SDLGPUCopyPass
+struct SDLGPUDevice
+struct SDLGPUFence
+struct SDLGPUGraphicsPipeline
+struct SDLGPURenderPass
+struct SDLGPURenderState
+struct SDLGPUSampler
+struct SDLGPUShader
+struct SDLGPUTexture
+struct SDLGPUTransferBuffer
+struct SDLGamepad
+struct SDLHaptic
+struct SDLHidDevice
+struct SDLIOStream
+struct SDLIconvDataT
+struct SDLJoystick
+struct SDLMutex
+struct SDLProcess
+struct SDLRWLock
+struct SDLRenderer
+struct SDLSemaphore
+struct SDLSensor
+struct SDLSharedObject
+struct SDLStorage
+struct SDLThread
+struct SDLTray
+struct SDLTrayEntry
+struct SDLTrayMenu
+struct SDLWindow
