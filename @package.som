@@ -1,1 +1,1 @@
-Package { name: "sdl" }
+Package { name: "sdl", uses: [Dependency::System { name: "sdl3", header: "SDL3/SDL.h", library: "SDL3" }] }

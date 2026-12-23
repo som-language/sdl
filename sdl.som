@@ -52,7 +52,7 @@
         fn sdl_set_cursor_shape(shape: i32)
     }
 } else {
-    use extern "SDL3" from "SDL3/SDL.h"
+    use sdl3
 }
 use som::mem
 use som::gpu
