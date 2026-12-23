@@ -62,7 +62,7 @@ use som::gpu
 //! the window is a canvas on the page, and its input the page's events on it (`sdl.js`).
 //!
 //! It draws nothing itself: a window is a `gpu::Window`, which a graphics library draws to
-//! (`packages/wgpu`'s `Gpu::open(&window)`), and neither needs the other.
+//! (`wgpu`'s `Gpu::open(&window)`), and neither needs the other.
 //!
 //! ```
 //! let mut window = sdl::Window::open("demo", 800, 450);
@@ -151,7 +151,7 @@ pub enum EventKind { MouseMove, MouseButton, Wheel, Key, Text, MouseLeave, Focus
 
 impl Copy for EventKind {}
 
-/// One input the window got, kept for a host with input of its own, like `packages/cui`: see `listen`.
+/// One input the window got, kept for a host with input of its own, like `cui`: see `listen`.
 /// Positions are in points, from the window's top left.
 pub struct Event {
     pub kind: EventKind
@@ -314,7 +314,7 @@ impl Window {
     }
 
     /// Keeps the input the window gets as `events`, each `frame`'s, for a host that has input of
-    /// its own, like `packages/cui`'s. Escape then no longer closes the window: closing it does.
+    /// its own, like `cui`'s. Escape then no longer closes the window: closing it does.
     /// Typed text comes only while `text_input` is on.
     pub fn listen(&mut self) {
         .listening = true
