@@ -78,7 +78,7 @@ use som::gpu
 pub @const KEYS: usize = 512
 
 /// A key on the keyboard, where it is rather than what it says: SDL's scancode.
-pub enum Key {
+pub enum Key: i32 {
     A = 4
     B = 5
     C = 6
