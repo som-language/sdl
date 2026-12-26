@@ -285,7 +285,7 @@ impl Window {
                 .keep(&event as *)
             }
             if kind == SDLEventType::MouseWheel {
-                let numbers = &event as * as *f32
+                let numbers = (&event as * as *f32).many(event.len)
                 .wheel += *numbers.at(7)
             }
             let key = event[6] as usize
@@ -372,8 +372,9 @@ impl Window {
 
     /// `event`, SDL's, as an `Event`, if it's one of the kinds kept.
     fn keep(&mut self, event: *) {
-        let words = event as *u32
-        let numbers = event as *f32
+        // An `SDL_Event` is 128 bytes, whichever it is.
+        let words = (event as *u32).many(32)
+        let numbers = (event as *f32).many(32)
         let kind = *words.at(0) as i32 as SDLEventType
         let mut made = Event { kind: MouseMove, x: 0.0, y: 0.0, code: 0, down: false, repeat: false, mods: 0, text: "" }
         if kind == SDLEventType::MouseMotion {
@@ -400,9 +401,11 @@ impl Window {
             made.kind = EventKind::Text
             // A pointer, after the window's id: 8 bytes in, or 4 where pointers are 32 bits.
             @if WEB {
-                made.text = string::from_c(*(event as *cstr).at(5))
+                let texts = (event as *cstr).many(32)
+                made.text = string::from_c(*texts.at(5))
             } else {
-                made.text = string::from_c(*(event as *cstr).at(3))
+                let texts = (event as *cstr).many(16)
+                made.text = string::from_c(*texts.at(3))
             }
         } else if kind == SDLEventType::WindowMouseLeave {
             made.kind = MouseLeave
@@ -425,9 +428,10 @@ impl Window {
     /// Whether `key` is held down.
     pub fn held(&self, key: Key) -> bool {
         let mut count: i32 = 0
-        let keys = sdl_get_keyboard_state(&mut count) as *bool
-        let at = key as i32
-        at < count && *keys.at(at as usize)
+        let state = sdl_get_keyboard_state(&mut count) as *bool
+        let keys = state.many(count.max(0) as usize)
+        let at = key as usize
+        at < keys.capacity && *keys.at(at)
     }
 
     /// Every key that was pressed since the frame before, by scancode (`Key as usize`).
@@ -436,9 +440,10 @@ impl Window {
     /// Every key that is held down, by scancode.
     pub fn held_keys(&self) -> [bool; KEYS] {
         let mut count: i32 = 0
-        let keys = sdl_get_keyboard_state(&mut count) as *bool
+        let state = sdl_get_keyboard_state(&mut count) as *bool
+        let keys = state.many(count.max(0) as usize)
         let mut held = [false; KEYS]
-        for at in 0..KEYS if at as i32 < count { held[at] = *keys.at(at) }
+        for at in 0..KEYS if at < keys.capacity { held[at] = *keys.at(at) }
         held
     }
 
