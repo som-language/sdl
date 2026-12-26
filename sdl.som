@@ -429,7 +429,7 @@ impl Window {
     pub fn held(&self, key: Key) -> bool {
         let mut count: i32 = 0
         let state = sdl_get_keyboard_state(&mut count) as *bool
-        let keys = state.many(count.max(0) as usize)
+        let keys = state.many(count.max(0))
         let at = key as usize
         at < keys.capacity && *keys.at(at)
     }
@@ -441,7 +441,7 @@ impl Window {
     pub fn held_keys(&self) -> [bool; KEYS] {
         let mut count: i32 = 0
         let state = sdl_get_keyboard_state(&mut count) as *bool
-        let keys = state.many(count.max(0) as usize)
+        let keys = state.many(count.max(0))
         let mut held = [false; KEYS]
         for at in 0..KEYS if at < keys.capacity { held[at] = *keys.at(at) }
         held
