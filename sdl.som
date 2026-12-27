@@ -244,7 +244,7 @@ impl Window {
         // On a Wayland desktop SDL picks X11 first, through XWayland, which has no fractional scale: the window is drawn at one pixel
         // to a point and stretched by the compositor, so everything is soft. Wayland first, then, and X11 where there is none.
         @if LINUX {
-            sdl_set_hint("SDL_VIDEO_DRIVER", "wayland,x11")
+            sdl3::sdl_set_hint("SDL_VIDEO_DRIVER", "wayland,x11")
         }
         sdl3::sdl_init(SDL_INIT_VIDEO)
         let mut flags = SDL_WINDOW_RESIZABLE | SDL_WINDOW_HIGH_PIXEL_DENSITY
@@ -515,23 +515,23 @@ impl gpu::Window for Window {
             handle.window = self.layer
             return handle
         } else @if WINDOWS {
-            let properties = sdl_get_window_properties(self.window)
+            let properties = sdl3::sdl_get_window_properties(self.window)
             handle.kind = gpu::WindowKind::Win32
-            handle.display = sdl_get_pointer_property(properties, "SDL.window.win32.instance", null())
-            handle.window = sdl_get_pointer_property(properties, "SDL.window.win32.hwnd", null())
+            handle.display = sdl3::sdl_get_pointer_property(properties, "SDL.window.win32.instance", mem::null())
+            handle.window = sdl3::sdl_get_pointer_property(properties, "SDL.window.win32.hwnd", mem::null())
             return handle
         } else {
-            let properties = sdl_get_window_properties(.window)
-            let wayland = sdl_get_pointer_property(properties, "SDL.window.wayland.surface", null())
-            if wayland != null() {
+            let properties = sdl3::sdl_get_window_properties(.window)
+            let wayland = sdl3::sdl_get_pointer_property(properties, "SDL.window.wayland.surface", mem::null())
+            if wayland != mem::null() {
                 handle.kind = Wayland
-                handle.display = sdl_get_pointer_property(properties, "SDL.window.wayland.display", null())
+                handle.display = sdl3::sdl_get_pointer_property(properties, "SDL.window.wayland.display", mem::null())
                 handle.window = wayland
                 return handle
             }
             handle.kind = Xlib
-            handle.display = sdl_get_pointer_property(properties, "SDL.window.x11.display", null())
-            handle.number = sdl_get_number_property(properties, "SDL.window.x11.window", 0) as u64
+            handle.display = sdl3::sdl_get_pointer_property(properties, "SDL.window.x11.display", mem::null())
+            handle.number = sdl3::sdl_get_number_property(properties, "SDL.window.x11.window", 0) as u64
             return handle
         }
     }
