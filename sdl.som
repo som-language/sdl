@@ -506,8 +506,8 @@ impl Window {
 }
 
 impl gpu::Window for Window {
-    fn handle(&self) -> gpu::WindowHandle {
-        let mut handle = gpu::WindowHandle { kind: Canvas, display: mem::null(), window: mem::null(), number: 0 }
+    fn handle(&self) -> WindowHandle {
+        let mut handle = WindowHandle { kind: Canvas, display: mem::null(), window: mem::null(), number: 0 }
         @if WEB {
             return handle
         } else @if MACOS {
